@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>循证依据 · 守药人</title>
+    <link rel="stylesheet" href="css/wei_main.css">
+    <link rel="stylesheet" href="css/wei_project.css">
+  </head>
+  <body data-page="evidence">
+    <div data-wei-header></div>
+    <main id="main" class="main-shell page">
+      <div class="page-head"><div><h1 class="page-title">循证依据</h1><p class="page-desc">每条风险判断都关联指南、规则和原始来源，支持分类筛选、搜索与 URL 定位。</p></div><div class="row"><span class="risk-badge ok">数据库驱动</span><span class="risk-badge ok">可追溯</span></div></div>
+      <div class="toolbar"><label class="search-box"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#search"></use></svg><input class="input" id="evidence-search" type="search" placeholder="搜索药名、风险或指南关键词…"></label><button class="btn btn-primary" id="evidence-search-btn" type="button">搜索</button></div>
+      <div class="case-list"><div class="evidence-tabs" id="evidence-tabs"><button class="tab active" data-category="">全部</button><button class="tab" data-category="相互作用">相互作用</button><button class="tab" data-category="肾功能">肾功能</button><button class="tab" data-category="老年用药">老年用药</button><button class="tab" data-category="红旗症状">红旗症状</button><button class="tab" data-category="用药重整">用药重整</button></div><div id="evidence-list"><div class="loading-block">正在读取证据…</div></div></div>
+      <div class="pagination" id="evidence-pagination"></div>
+    </main>
+    <div data-wei-footer></div>
+    <script src="js/wei_common.js"></script>
+    <script src="js/wei_evidence.js"></script>
+  </body>
+</html>
+

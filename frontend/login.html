@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 · 守药人</title>
+    <link rel="stylesheet" href="css/wei_main.css">
+    <link rel="stylesheet" href="css/wei_project.css">
+  </head>
+  <body data-page="login">
+    <div data-wei-header></div>
+    <main id="main" class="auth-page">
+      <section class="auth-brand"><div class="auth-copy"><div class="eyebrow">Medication Safety Workspace</div><h1 class="auth-title">把每一次用药判断，留在证据链上。</h1><p class="lead">登录后可保存关注患者、搜索历史和显示设置。</p></div><p class="footer-note">课程演示数据，不构成临床依据。</p></section>
+      <section class="auth-form-wrap"><form class="auth-form" id="login-form"><div class="eyebrow">Account Sign In</div><h2 class="h2 mt-12">登录守药人</h2><div class="form-row"><label class="label" for="account">用户名 / 邮箱</label><input class="input" id="account" name="account" required placeholder="请输入用户名或邮箱"></div><div class="form-row"><label class="label" for="password">密码</label><input class="input" id="password" name="password" type="password" required minlength="8" placeholder="至少 8 位"></div><div class="checkbox-row"><label class="check"><input type="checkbox" checked>7 天内保持登录</label></div><div class="form-error" id="form-error" hidden></div><button class="btn btn-primary mt-20" type="submit" style="width:100%">登录</button><p class="small muted mt-16" style="text-align:center">还没有账号？<a class="green" href="register.html">立即注册</a></p></form></section>
+    </main>
+    <script src="js/wei_common.js"></script>
+    <script src="js/wei_auth.js"></script>
+  </body>
+</html>
+

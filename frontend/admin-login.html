@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员登录 · 守药人</title>
+    <link rel="stylesheet" href="css/wei_main.css">
+    <link rel="stylesheet" href="css/wei_project.css">
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-brand"><div class="auth-copy"><div class="eyebrow">Operations Console</div><h1 class="auth-title">管理患者、药物和循证证据。</h1><p class="lead">后台提供仪表盘、三个实体 CRUD、搜索、分页与管理员鉴权。</p><div class="callout green mt-28"><div class="h4">课程演示账号</div><p class="small ink-soft mt-4">用户名：wei_admin<br>密码：Camp@2026</p></div></div><p class="footer-note">未登录管理接口统一返回 401。</p></section>
+      <section class="auth-form-wrap"><form class="auth-form" id="admin-auth-form" data-mode="login"><div class="eyebrow">Admin Sign In</div><h2 class="h2 mt-12">管理员登录</h2><div class="form-row"><label class="label">用户名</label><input class="input" name="account" required placeholder="wei_admin"></div><div class="form-row"><label class="label">密码</label><input class="input" name="password" type="password" required minlength="8" placeholder="请输入后台密码"></div><div class="checkbox-row"><a class="green" href="admin-register.html">注册管理员</a><a class="green" href="index.html">返回前台</a></div><div class="form-error" id="form-error" hidden></div><button class="btn btn-primary mt-20" type="submit" style="width:100%">进入后台</button></form></section>
+    </main>
+    <script src="js/wei_common.js"></script>
+    <script src="js/wei_admin_auth.js"></script>
+  </body>
+</html>
+

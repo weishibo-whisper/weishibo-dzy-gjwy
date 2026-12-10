@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员注册 · 守药人</title>
+    <link rel="stylesheet" href="css/wei_main.css">
+    <link rel="stylesheet" href="css/wei_project.css">
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-brand"><div class="auth-copy"><div class="eyebrow">Admin Registration</div><h1 class="auth-title">创建受保护的管理员账号。</h1><p class="lead">管理员注册码从后端环境变量读取，密码使用 bcrypt 加密存储。</p></div><p class="footer-note">未登录管理接口统一返回 401。</p></section>
+      <section class="auth-form-wrap"><form class="auth-form" id="admin-auth-form" data-mode="register"><div class="eyebrow">Create Admin</div><h2 class="h2 mt-12">管理员注册</h2><div class="form-row"><label class="label">姓名</label><input class="input" name="fullName" required></div><div class="form-row"><label class="label">用户名</label><input class="input" name="username" required pattern="[A-Za-z0-9_]{4,20}"></div><div class="form-row"><label class="label">邮箱</label><input class="input" name="email" type="email" required></div><div class="form-row"><label class="label">密码</label><input class="input" name="password" type="password" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,32}"></div><div class="form-row"><label class="label">管理员注册码</label><input class="input" name="adminCode" required placeholder="由项目环境变量提供"></div><div class="form-error" id="form-error" hidden></div><button class="btn btn-primary mt-20" type="submit" style="width:100%">创建管理员</button><p class="small muted mt-16" style="text-align:center"><a class="green" href="admin-login.html">返回登录</a></p></form></section>
+    </main>
+    <script src="js/wei_common.js"></script>
+    <script src="js/wei_admin_auth.js"></script>
+  </body>
+</html>
+

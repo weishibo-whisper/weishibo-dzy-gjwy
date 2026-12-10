@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 · 守药人</title>
+    <link rel="stylesheet" href="css/wei_main.css">
+    <link rel="stylesheet" href="css/wei_project.css">
+  </head>
+  <body data-page="profile">
+    <div data-wei-header></div>
+    <main id="main" class="main-shell page">
+      <div class="page-head"><div><h1 class="page-title">个人中心</h1><p class="page-desc">管理账号信息、关注患者、搜索历史与显示设置。</p></div><button class="btn btn-ghost" type="button" data-wei-action="logout"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#logout"></use></svg>退出登录</button></div>
+      <div class="profile-grid">
+        <aside class="profile-card"><div id="profile-user"><div class="loading-block">正在读取账号…</div></div><nav class="profile-nav"><a class="active" href="#overview">账号概览</a><a href="#favorites">关注患者</a><a href="#history">搜索历史</a><a href="#settings">显示与安全</a></nav></aside>
+        <div class="stack-12"><div id="overview" class="metrics-grid"></div><section class="panel card-pad" id="favorites"><div class="row-between"><div class="h3">关注患者</div><a class="text-btn" href="cases.html">查看全部</a></div><div class="case-list mt-16" id="profile-patients"><div class="loading-block">加载中…</div></div></section><section class="panel card-pad" id="history"><div class="h3">最近搜索</div><div id="profile-history" class="search-history mt-12"></div></section><section class="panel card-pad" id="settings"><div class="h3">账号设置</div><form id="profile-form" class="mt-16"><div class="form-grid"><div><label class="label">姓名</label><input class="input" name="fullName"></div><div><label class="label">邮箱</label><input class="input" name="email" type="email"></div></div><button class="btn btn-primary mt-16" type="submit">保存资料</button></form><div class="setting-row"><div><div class="h4">大字模式</div><p class="tiny muted mt-4">整体放大字号。</p></div><button class="switch" type="button" data-wei-action="bigtext"></button></div></section></div>
+      </div>
+    </main>
+    <div data-wei-footer></div>
+    <script src="js/wei_common.js"></script>
+    <script src="js/wei_profile.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,188 @@
+/*
+姓名：魏士博 | 学号：24002060412 |
+时间：2026-12-10 | 大模型：Codex
+*/
+
+const weiEntityConfig = {
+  patients: {
+    title: '患者管理',
+    description: '维护患者基础信息、诊断、检验指标和风险摘要。',
+    active: 'patients',
+    label: '患者',
+    columns: [['id', '患者编号'], ['name', '姓名'], ['age', '年龄'], ['sex', '性别'], ['conditions', '疾病摘要'], ['riskText', '风险'], ['lastVisit', '最近随访']],
+    fields: [
+      ['id', '患者编号', 'text', true],
+      ['name', '姓名', 'text', true],
+      ['age', '年龄', 'number', true],
+      ['sex', '性别', 'select', true, ['男', '女']],
+      ['region', '地区', 'text', true],
+      ['conditions', '疾病摘要', 'textarea', true, null, 'full'],
+      ['egfr', 'eGFR', 'number', true],
+      ['inr', 'INR', 'number', true],
+      ['potassium', '血钾', 'number', true],
+      ['hemoglobin', '血红蛋白', 'number', true],
+      ['adherence', '依从性', 'number', true],
+      ['chiefComplaint', '主诉', 'textarea', true, null, 'full'],
+      ['familyName', '家属姓名', 'text', false],
+      ['familyRelation', '关系', 'text', false],
+      ['familyPhone', '联系电话', 'text', false],
+      ['lastVisit', '最近随访', 'date', true],
+      ['riskLevel', '风险级别', 'select', true, [
+        ['block', '高风险'],
+        ['notice', '需关注'],
+        ['ok', '低风险']
+      ]],
+      ['riskText', '风险文字', 'text', true],
+      ['riskNotes', '风险摘要', 'textarea', false, null, 'full']
+    ]
+  },
+  drugs: {
+    title: '药物管理',
+    description: '维护药物名称、类别、常用剂量与风险提示。',
+    active: 'drugs',
+    label: '药物',
+    columns: [['id', '药物编号'], ['name', '名称'], ['className', '类别'], ['usualDose', '常用用法'], ['riskTags', '风险标签']],
+    fields: [
+      ['id', '药物编号', 'text', true],
+      ['name', '名称', 'text', true],
+      ['aliases', '别名', 'text', false],
+      ['className', '类别', 'text', true],
+      ['indications', '适应证', 'textarea', false, null, 'full'],
+      ['usualDose', '常用用法', 'text', true],
+      ['elderlyCaution', '老年注意', 'textarea', false, null, 'full'],
+      ['renalNote', '肾功能注意', 'textarea', false, null, 'full'],
+      ['monitoring', '监测项目', 'text', false],
+      ['riskTags', '风险标签', 'text', false]
+    ]
+  },
+  evidence: {
+    title: '证据管理',
+    description: '维护循证文档、分类、来源、证据等级与关联规则。',
+    active: 'evidence',
+    label: '证据',
+    columns: [['id', '证据编号'], ['title', '标题'], ['category', '分类'], ['source', '来源'], ['level', '等级'], ['refs', '引用数']],
+    fields: [
+      ['id', '证据编号', 'text', true],
+      ['title', '标题', 'text', true],
+      ['category', '分类', 'text', true],
+      ['summary', '摘要', 'textarea', true, null, 'full'],
+      ['source', '来源', 'text', true],
+      ['level', '证据等级', 'text', true],
+      ['refs', '引用数', 'number', false],
+      ['rule', '关联规则', 'text', false],
+      ['content', '正文', 'textarea', true, null, 'full']
+    ]
+  }
+};
+
+let weiEntityState = { entity: '', page: 1, kw: '' };
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!WeiAdmin.guard()) return;
+  const entity = document.body.dataset.adminEntity;
+  const config = weiEntityConfig[entity];
+  if (!config) return;
+  weiEntityState.entity = entity;
+  const content = WeiAdmin.shell(config.active, config.title, config.description, `<button class="btn btn-primary" id="entity-add" type="button">${Wei.icon('plus')}新增${config.label}</button>`);
+  content.innerHTML = '<div class="loading-block">正在读取管理数据…</div>';
+  document.querySelector('#entity-add').addEventListener('click', () => openForm(null));
+  loadEntity(content);
+});
+
+async function loadEntity(content = document.querySelector('#admin-page-content')) {
+  const config = weiEntityConfig[weiEntityState.entity];
+  try {
+    const data = await Wei.api(`/admin/${weiEntityState.entity}?page=${weiEntityState.page}&size=8&kw=${encodeURIComponent(weiEntityState.kw)}`);
+    content.innerHTML = `
+      <div class="toolbar"><label class="search-box">${Wei.icon('search')}<input class="input" id="entity-search" type="search" value="${Wei.escape(weiEntityState.kw)}" placeholder="搜索${config.label}…"></label><button class="btn btn-ghost" id="entity-search-btn" type="button">搜索</button></div>
+      <div class="panel"><div class="admin-table-head"><div><div class="h3">${config.title}列表</div><div class="tiny muted mt-4">接口返回 ${data.total} 条数据</div></div><span class="tag">需管理员 token</span></div><div class="table-scroll"><table class="data-table"><thead><tr>${config.columns.map(([, label]) => `<th>${label}</th>`).join('')}<th>操作</th></tr></thead><tbody id="entity-rows"></tbody></table></div><div id="entity-pagination"></div></div>`;
+    document.querySelector('#entity-rows').innerHTML = data.list.length ? data.list.map(row => `<tr>${config.columns.map(([key]) => `<td>${renderCell(key, row[key])}</td>`).join('')}<td><div class="admin-action-group"><button class="text-btn" data-edit="${Wei.escape(row.id)}">${Wei.icon('edit', 'icon-sm')}编辑</button><button class="text-btn danger-text" data-delete="${Wei.escape(row.id)}">${Wei.icon('trash', 'icon-sm')}删除</button></div></td></tr>`).join('') : `<tr><td colspan="${config.columns.length + 1}">没有找到数据</td></tr>`;
+    document.querySelector('#entity-pagination').append(WeiAdmin.pagination(data, page => {
+      weiEntityState.page = page;
+      loadEntity(content);
+    }));
+    const doSearch = () => {
+      weiEntityState.kw = document.querySelector('#entity-search').value.trim();
+      weiEntityState.page = 1;
+      loadEntity(content);
+    };
+    document.querySelector('#entity-search-btn').addEventListener('click', doSearch);
+    document.querySelector('#entity-search').addEventListener('keydown', event => {
+      if (event.key === 'Enter') doSearch();
+    });
+    document.querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', () => {
+      const row = data.list.find(item => item.id === button.dataset.edit);
+      openForm(row);
+    }));
+    document.querySelectorAll('[data-delete]').forEach(button => button.addEventListener('click', () => deleteRow(button.dataset.delete, content)));
+  } catch (error) {
+    content.innerHTML = `<div class="empty-block">${Wei.escape(error.message)}</div>`;
+  }
+}
+
+function renderCell(key, value) {
+  if (key === 'riskText') {
+    const level = String(value).includes('高') ? 'block' : String(value).includes('关注') ? 'notice' : 'ok';
+    return Wei.riskBadge(level, value);
+  }
+  if (key === 'lastVisit') return Wei.date(value);
+  return Wei.escape(String(value ?? ''));
+}
+
+function openForm(row) {
+  const config = weiEntityConfig[weiEntityState.entity];
+  let mask = document.querySelector('#entity-modal');
+  if (!mask) {
+    mask = document.createElement('div');
+    mask.id = 'entity-modal';
+    mask.className = 'modal-mask';
+    document.body.append(mask);
+  }
+  mask.innerHTML = `<form class="modal admin-modal-form"><div class="modal-head"><div class="h3">${row ? '编辑' : '新增'}${config.label}</div><button class="text-btn" type="button" data-close>关闭</button></div><div class="modal-body"><div class="form-grid">${config.fields.map(field => renderField(field, row)).join('')}</div></div><div class="modal-foot"><button class="btn btn-ghost" type="button" data-close>取消</button><button class="btn btn-primary" type="submit">保存</button></div></form>`;
+  mask.classList.add('open');
+  mask.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => mask.classList.remove('open')));
+  mask.querySelector('form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const body = Object.fromEntries(new FormData(event.currentTarget));
+    try {
+      if (row) {
+        await Wei.api(`/admin/${weiEntityState.entity}/${encodeURIComponent(row.id)}`, { method: 'PUT', body });
+        Wei.toast('更新成功');
+      } else {
+        await Wei.api(`/admin/${weiEntityState.entity}`, { method: 'POST', body });
+        Wei.toast('新增成功');
+      }
+      mask.classList.remove('open');
+      loadEntity();
+    } catch (error) {
+      Wei.toast(error.message, 'error');
+    }
+  });
+}
+
+function renderField([key, label, type, required, options, extra = ''], row) {
+  const value = row?.[key] ?? '';
+  if (type === 'textarea') {
+    return `<div class="${extra}"><label>${label}</label><textarea name="${key}" ${required ? 'required' : ''}>${Wei.escape(value)}</textarea></div>`;
+  }
+  if (type === 'select') {
+    return `<div class="${extra}"><label>${label}</label><select class="select" name="${key}" ${required ? 'required' : ''} style="width:100%">${options.map(option => {
+      const optionValue = Array.isArray(option) ? option[0] : option;
+      const optionLabel = Array.isArray(option) ? option[1] : option;
+      return `<option value="${Wei.escape(optionValue)}" ${String(value) === String(optionValue) ? 'selected' : ''}>${Wei.escape(optionLabel)}</option>`;
+    }).join('')}</select></div>`;
+  }
+  return `<div class="${extra}"><label>${label}</label><input class="input" name="${key}" type="${type}" value="${Wei.escape(value)}" ${required ? 'required' : ''} ${row && key === 'id' ? 'readonly' : ''}></div>`;
+}
+
+async function deleteRow(id, content) {
+  if (!confirm(`确定删除 ${id} 吗？`)) return;
+  try {
+    await Wei.api(`/admin/${weiEntityState.entity}/${encodeURIComponent(id)}`, { method: 'DELETE' });
+    Wei.toast('删除成功');
+    loadEntity(content);
+  } catch (error) {
+    Wei.toast(error.message, 'error');
+  }
+}
+

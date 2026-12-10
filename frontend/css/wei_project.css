@@ -1,0 +1,323 @@
+/*
+姓名：魏士博 | 学号：24002060412 |
+时间：2026-12-10 | 大模型：Codex
+*/
+
+html.bigtext {
+  font-size: 18px;
+}
+
+.site-header.scrolled {
+  box-shadow: 0 1px 14px rgba(24, 27, 26, 0.06);
+}
+
+.wei-backtop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: 180ms var(--ease);
+}
+
+.wei-backtop span {
+  display: none;
+}
+
+.wei-backtop.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.wei-toast-holder {
+  position: fixed;
+  top: 82px;
+  right: 24px;
+  z-index: 80;
+  display: grid;
+  gap: 8px;
+}
+
+.wei-toast {
+  min-width: 220px;
+  max-width: 360px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  padding: 11px 14px;
+  color: var(--ink);
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: 180ms var(--ease);
+}
+
+.wei-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wei-toast.error {
+  border-color: #e9b7b7;
+  color: var(--danger);
+}
+
+.loading-block,
+.empty-block {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 7px;
+  color: var(--ink-mute);
+  font-size: 12px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.pagination button {
+  cursor: pointer;
+}
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  place-items: center;
+  background: rgba(24, 27, 26, 0.38);
+  padding: 24px;
+}
+
+.modal-mask.open {
+  display: grid;
+}
+
+.modal {
+  width: min(640px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--raised);
+  box-shadow: 0 24px 70px rgba(24, 27, 26, 0.2);
+}
+
+.modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: var(--raised);
+  padding: 12px 18px;
+}
+
+.modal-body {
+  padding: 18px;
+}
+
+.modal-foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  background: var(--raised);
+  padding: 12px 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 100px;
+}
+
+.canvas-wrap {
+  min-height: 260px;
+}
+
+.visual-card.primary .visual-mini-row,
+.visual-card.evidence .h4 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.visual-card.primary {
+  top: 34px;
+  left: 28px;
+  width: 270px;
+}
+
+.visual-card.risk {
+  right: 20px;
+  bottom: 28px;
+  width: 205px;
+}
+
+.visual-card.evidence {
+  left: 24px;
+  bottom: 28px;
+  width: 195px;
+}
+
+.donut::after {
+  content: none;
+}
+
+.donut-center {
+  display: grid;
+  width: 91px;
+  height: 91px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--raised);
+  align-content: center;
+  gap: 2px;
+}
+
+.donut-center strong {
+  font-family: "Consolas", monospace;
+  font-size: 22px;
+}
+
+.donut-center small {
+  color: var(--ink-mute);
+  font-size: 9px;
+}
+
+.risk-canvas {
+  display: block;
+  width: 100%;
+  height: 260px;
+}
+
+.carousel-shell {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 500ms var(--ease);
+}
+
+.carousel-slide {
+  display: grid;
+  min-width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 28px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding: 10px;
+}
+
+.carousel-dot {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line-strong);
+  cursor: pointer;
+}
+
+.carousel-dot.active {
+  background: var(--green);
+}
+
+.chat-message.user {
+  margin-left: auto;
+}
+
+.chat-message.ai {
+  margin-right: auto;
+}
+
+.search-history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.search-history button {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.admin-modal-form label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.admin-modal-form textarea {
+  width: 100%;
+  min-height: 92px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 9px;
+}
+
+.admin-action-group {
+  display: flex;
+  gap: 7px;
+}
+
+.danger-text {
+  color: var(--danger);
+}
+
+@media (max-width: 900px) {
+  .form-grid,
+  .carousel-slide {
+    grid-template-columns: 1fr;
+  }
+}
+
