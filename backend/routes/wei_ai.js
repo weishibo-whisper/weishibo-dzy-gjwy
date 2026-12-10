@@ -3,12 +3,12 @@
 时间：2026-12-10 | 大模型：Codex
 */
 
-const express = require('express');
+const weiExpress = require('express');
 const { weiAsync } = require('../utils');
 const { weiConsult } = require('../controllers/wei_ai');
 
-const router = express.Router();
-router.post('/consult', weiAsync(weiConsult));
+const weiRouter = weiExpress.Router();
+weiRouter.post('/consult', weiAsync(weiConsult));
 
-module.exports = router;
+module.exports = weiRouter;
 

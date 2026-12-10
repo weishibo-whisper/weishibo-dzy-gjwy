@@ -28,13 +28,18 @@
   }
 
   function weiIcon(name, extra = '') {
-    return `<svg class="icon ${extra}" aria-hidden="true"><use href="./images/wei-icons.svg#${name}"></use></svg>`;
+    const weiExtra = extra
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(item => item.startsWith('wei-') ? item : `wei-${item}`)
+      .join(' ');
+    return `<svg class="wei-icon ${weiExtra}" aria-hidden="true"><use href="./images/wei-icons.svg#${name}"></use></svg>`;
   }
 
   function weiBrand(link = 'index.html') {
-    return `<a class="brand" href="${link}" aria-label="守药人首页">
-      <span class="brand-mark">${weiIcon('shield', 'icon-lg')}</span>
-      <span><span class="brand-title">守药人</span><span class="brand-subtitle">MediGuardian</span></span>
+    return `<a class="wei-brand" href="${link}" aria-label="守药人首页">
+      <span class="wei-brand-mark">${weiIcon('shield', 'icon-lg')}</span>
+      <span><span class="wei-brand-title">守药人</span><span class="wei-brand-subtitle">MediGuardian</span></span>
     </a>`;
   }
 
@@ -46,17 +51,17 @@
       ['audit', 'audit.html', '安全审计']
     ];
     const accountLink = weiState.token
-      ? `<a class="btn btn-ghost btn-sm" href="profile.html">${weiIcon('user', 'icon-sm')}${weiEscape(weiState.user?.fullName || '我的')}</a>`
-      : `<a class="btn btn-ghost btn-sm" href="login.html">${weiIcon('user', 'icon-sm')}登录</a>`;
-    return `<header class="site-header">
-      <div class="nav-shell">
+      ? `<a class="wei-btn wei-btn-ghost wei-btn-sm" href="profile.html">${weiIcon('user', 'icon-sm')}${weiEscape(weiState.user?.fullName || '我的')}</a>`
+      : `<a class="wei-btn wei-btn-ghost wei-btn-sm" href="login.html">${weiIcon('user', 'icon-sm')}登录</a>`;
+    return `<header class="wei-site-header">
+      <div class="wei-nav-shell">
         ${weiBrand()}
-        <nav class="site-nav" aria-label="主导航">
-          ${nav.map(([key, href, label]) => `<a class="${active === key ? 'active' : ''}" href="${href}">${label}</a>`).join('')}
+        <nav class="wei-site-nav" aria-label="主导航">
+          ${nav.map(([key, href, label]) => `<a class="${active === key ? 'wei-active' : ''}" href="${href}">${label}</a>`).join('')}
         </nav>
-        <div class="nav-actions">
-          <span class="status-chip"><span class="status-dot"></span>规则引擎在线</span>
-          <button class="btn btn-ghost btn-sm" type="button" data-wei-action="bigtext">${weiIcon('type', 'icon-sm')}大字</button>
+        <div class="wei-nav-actions">
+          <span class="wei-status-chip"><span class="wei-status-dot"></span>规则引擎在线</span>
+          <button class="wei-btn wei-btn-ghost wei-btn-sm" type="button" data-wei-action="bigtext">${weiIcon('type', 'icon-sm')}大字</button>
           ${accountLink}
         </div>
       </div>
@@ -64,11 +69,11 @@
   }
 
   function weiFooter() {
-    return `<footer class="site-footer">
-      <div class="footer-inner">
+    return `<footer class="wei-site-footer">
+      <div class="wei-footer-inner">
         ${weiBrand()}
-        <p class="footer-note">本网站为《高级网页设计I》三级项目课程作品。数据均为虚构样例，不构成诊断、处方或临床用药依据；出现急症请立即联系医疗机构。</p>
-        <div class="footer-links"><a href="evidence.html">证据说明</a><a href="audit.html">安全审计</a><a href="admin-login.html">管理后台</a></div>
+        <p class="wei-footer-note">本网站为《高级网页设计I》三级项目课程作品。数据均为虚构样例，不构成诊断、处方或临床用药依据；出现急症请立即联系医疗机构。</p>
+        <div class="wei-footer-links"><a href="evidence.html">证据说明</a><a href="audit.html">安全审计</a><a href="admin-login.html">管理后台</a></div>
       </div>
     </footer>`;
   }
@@ -114,12 +119,12 @@
       document.body.append(holder);
     }
     const node = document.createElement('div');
-    node.className = `wei-toast ${tone}`;
+    node.className = `wei-toast wei-${tone}`;
     node.textContent = message;
     holder.append(node);
-    requestAnimationFrame(() => node.classList.add('show'));
+    requestAnimationFrame(() => node.classList.add('wei-show'));
     setTimeout(() => {
-      node.classList.remove('show');
+      node.classList.remove('wei-show');
       setTimeout(() => node.remove(), 250);
     }, 2600);
   }
@@ -127,7 +132,7 @@
   function weiRiskBadge(level, text) {
     const safeLevel = ['block', 'notice', 'ok'].includes(level) ? level : 'ok';
     const iconName = safeLevel === 'block' ? 'warning' : safeLevel === 'notice' ? 'clock' : 'check';
-    return `<span class="risk-badge ${safeLevel}">${weiIcon(iconName, 'icon-sm')}${weiEscape(text || safeLevel)}</span>`;
+    return `<span class="wei-risk-badge wei-${safeLevel}">${weiIcon(iconName, 'icon-sm')}${weiEscape(text || safeLevel)}</span>`;
   }
 
   function weiSetAuth(token, user) {
@@ -173,12 +178,12 @@
     if (footer) footer.outerHTML = weiFooter();
 
     const savedBig = localStorage.getItem('wei_bigtext') === '1';
-    document.documentElement.classList.toggle('bigtext', savedBig);
+    document.documentElement.classList.toggle('wei-bigtext', savedBig);
     document.addEventListener('click', event => {
       const big = event.target.closest('[data-wei-action="bigtext"]');
       if (big) {
-        const next = !document.documentElement.classList.contains('bigtext');
-        document.documentElement.classList.toggle('bigtext', next);
+        const next = !document.documentElement.classList.contains('wei-bigtext');
+        document.documentElement.classList.toggle('wei-bigtext', next);
         localStorage.setItem('wei_bigtext', next ? '1' : '0');
       }
       const logout = event.target.closest('[data-wei-action="logout"]');
@@ -192,19 +197,19 @@
     back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     document.body.append(back);
     window.addEventListener('scroll', () => {
-      back.classList.toggle('show', window.scrollY > 420);
-      document.querySelector('.site-header')?.classList.toggle('scrolled', window.scrollY > 18);
+      back.classList.toggle('wei-show', window.scrollY > 420);
+      document.querySelector('.wei-site-header')?.classList.toggle('wei-scrolled', window.scrollY > 18);
     }, { passive: true });
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('reveal');
+          entry.target.classList.add('wei-reveal');
           observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.08 });
-    document.querySelectorAll('.section, .card-grid > *, .panel').forEach(node => observer.observe(node));
+    document.querySelectorAll('.wei-section, .wei-card-grid > *, .wei-panel').forEach(node => observer.observe(node));
   }
 
   window.Wei = {

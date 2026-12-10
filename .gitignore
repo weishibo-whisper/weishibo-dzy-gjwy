@@ -1,7 +1,9 @@
+# 姓名：魏士博 | 学号：24002060412 | 时间：2026-12-10 | 大模型：Codex
 node_modules/
 backend/node_modules/
 backend/.env
 *.log
 .DS_Store
 Thumbs.db
+report/build/
 

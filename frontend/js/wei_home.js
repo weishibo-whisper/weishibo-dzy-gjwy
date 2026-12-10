@@ -30,14 +30,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.querySelector('[data-home-evidence]').textContent = evidenceData.list[0].title;
     }
 
-    drawRisk(canvas, stats.riskDistribution);
-    initCarousel();
+    weiDrawRisk(weiRiskCanvas, stats.riskDistribution);
+    weiInitCarousel();
   } catch (error) {
     Wei.toast(error.message, 'error');
   }
 });
 
-function drawRisk(canvas, distribution) {
+function weiDrawRisk(canvas, distribution) {
   if (!canvas) return;
   const labels = {
     block: { text: '高风险', color: '#c52d2d' },
@@ -106,9 +106,9 @@ function drawRisk(canvas, distribution) {
   frame();
 }
 
-function initCarousel() {
-  const track = document.querySelector('#home-carousel');
-  const dots = document.querySelector('#home-dots');
+function weiInitCarousel() {
+  const track = document.querySelector('#wei-home-carousel');
+  const dots = document.querySelector('#wei-home-dots');
   if (!track || !dots) return;
   const slides = [...track.children];
   let index = 0;
@@ -116,7 +116,7 @@ function initCarousel() {
 
   slides.forEach((_, i) => {
     const button = document.createElement('button');
-    button.className = `carousel-dot ${i === 0 ? 'active' : ''}`;
+    button.className = `wei-carousel-dot ${i === 0 ? 'wei-active' : ''}`;
     button.type = 'button';
     button.setAttribute('aria-label', `查看第 ${i + 1} 页`);
     button.addEventListener('click', () => go(i));
@@ -126,7 +126,7 @@ function initCarousel() {
   function go(next) {
     index = (next + slides.length) % slides.length;
     track.style.transform = `translateX(-${index * 100}%)`;
-    dots.querySelectorAll('.carousel-dot').forEach((dot, i) => dot.classList.toggle('active', i === index));
+    dots.querySelectorAll('.wei-carousel-dot').forEach((dot, i) => dot.classList.toggle('wei-active', i === index));
   }
 
   function play() {
@@ -138,8 +138,8 @@ function initCarousel() {
   play();
 }
 
-const canvas = document.querySelector('#risk-canvas');
+const weiRiskCanvas = document.querySelector('#wei-risk-canvas');
 window.addEventListener('resize', () => {
-  if (canvas) Wei.api('/stats/public').then(stats => drawRisk(canvas, stats.riskDistribution)).catch(() => {});
+  if (weiRiskCanvas) Wei.api('/stats/public').then(stats => weiDrawRisk(weiRiskCanvas, stats.riskDistribution)).catch(() => {});
 });
 

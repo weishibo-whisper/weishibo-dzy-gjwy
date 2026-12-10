@@ -39,18 +39,22 @@ const screens = [
 for (const [name, url] of screens) {
   await page.goto(`${base}${url}`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(250);
+  const weiErrorToasts = await page.locator('.wei-toast.wei-error').allTextContents();
+  if (weiErrorToasts.length) errors.push(`${name}: ${weiErrorToasts.join(' | ')}`);
   await page.screenshot({ path: path.join(outDir, `${name}.png`), fullPage: true });
   console.log(`captured ${name}`);
 }
 
 await page.goto(`${base}/login.html`, { waitUntil: 'networkidle' });
-await page.fill('#account', 'wei_lin');
-await page.fill('#password', 'Camp@2026');
+await page.fill('#wei-account', 'wei_lin');
+await page.fill('#wei-password', 'Camp@2026');
 await Promise.all([
   page.waitForURL('**/profile.html'),
-  page.click('#login-form button[type="submit"]')
+  page.click('#wei-login-form button[type="submit"]')
 ]);
 await page.waitForLoadState('networkidle');
+const weiProfileErrors = await page.locator('.wei-toast.wei-error').allTextContents();
+if (weiProfileErrors.length) errors.push(`11-profile: ${weiProfileErrors.join(' | ')}`);
 await page.screenshot({ path: path.join(outDir, '11-profile.png'), fullPage: true });
 console.log('captured 11-profile');
 
@@ -59,9 +63,11 @@ await page.fill('input[name="account"]', 'wei_admin');
 await page.fill('input[name="password"]', 'Camp@2026');
 await Promise.all([
   page.waitForURL('**/admin-dashboard.html'),
-  page.click('#admin-auth-form button[type="submit"]')
+  page.click('#wei-admin-auth-form button[type="submit"]')
 ]);
 await page.waitForLoadState('networkidle');
+const weiDashboardErrors = await page.locator('.wei-toast.wei-error').allTextContents();
+if (weiDashboardErrors.length) errors.push(`12-admin-dashboard: ${weiDashboardErrors.join(' | ')}`);
 await page.screenshot({ path: path.join(outDir, '12-admin-dashboard.png'), fullPage: true });
 console.log('captured 12-admin-dashboard');
 
@@ -72,6 +78,8 @@ for (const [name, url] of [
 ]) {
   await page.goto(`${base}${url}`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(200);
+  const weiAdminErrors = await page.locator('.wei-toast.wei-error').allTextContents();
+  if (weiAdminErrors.length) errors.push(`${name}: ${weiAdminErrors.join(' | ')}`);
   await page.screenshot({ path: path.join(outDir, `${name}.png`), fullPage: true });
   console.log(`captured ${name}`);
 }

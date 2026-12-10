@@ -3,15 +3,15 @@
 时间：2026-12-10 | 大模型：Codex
 */
 
-const fs = require('node:fs/promises');
-const path = require('node:path');
-const mysql = require('mysql2/promise');
-const dotenv = require('dotenv');
+const weiFs = require('node:fs/promises');
+const weiPath = require('node:path');
+const weiMysql = require('mysql2/promise');
+const weiDotenv = require('dotenv');
 
-dotenv.config({ path: path.join(__dirname, '..', '.env') });
+weiDotenv.config({ path: weiPath.join(__dirname, '..', '.env') });
 
-async function main() {
-  const connection = await mysql.createConnection({
+async function weiMain() {
+  const weiConnection = await weiMysql.createConnection({
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
@@ -20,13 +20,13 @@ async function main() {
     charset: 'utf8mb4',
     allowPublicKeyRetrieval: true
   });
-  const sql = await fs.readFile(path.join(__dirname, 'wei_schema_seed.sql'), 'utf8');
-  await connection.query(sql);
-  await connection.end();
+  const weiSql = await weiFs.readFile(weiPath.join(__dirname, 'wei_schema_seed.sql'), 'utf8');
+  await weiConnection.query(weiSql);
+  await weiConnection.end();
   console.log('wei_mediguardian database initialized');
 }
 
-main().catch(error => {
+weiMain().catch(error => {
   console.error(error.message);
   process.exitCode = 1;
 });

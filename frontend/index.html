@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+姓名：魏士博 | 学号：24002060412 |
+时间：2026-12-10 | 大模型：Codex
+-->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
@@ -10,58 +14,58 @@
   </head>
   <body data-page="home">
     <div data-wei-header></div>
-    <main id="main" class="main-shell page">
-      <section class="hero reveal">
+    <main id="wei-main" class="wei-main-shell wei-page">
+      <section class="wei-hero wei-reveal">
         <div>
-          <div class="eyebrow">面向村卫生室与家属的用药安全助手</div>
-          <h1 class="h1">让每一位老人<br>都能用对药</h1>
-          <p class="lead">把老人手里的一袋药变成结构化清单，自动核查相互作用、肾功能和危险症状，并为每一次判断保留可追溯的循证依据。</p>
-          <div class="btn-row mt-20">
-            <a class="btn btn-primary" href="cases.html">进入随访名单 <svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#arrow"></use></svg></a>
-            <a class="btn btn-ghost" href="evidence.html"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#book"></use></svg>查看循证依据</a>
+          <div class="wei-eyebrow">面向村卫生室与家属的用药安全助手</div>
+          <h1 class="wei-h1">让每一位老人<br>都能用对药</h1>
+          <p class="wei-lead">把老人手里的一袋药变成结构化清单，自动核查相互作用、肾功能和危险症状，并为每一次判断保留可追溯的循证依据。</p>
+          <div class="wei-btn-row wei-mt-20">
+            <a class="wei-btn wei-btn-primary" href="cases.html">进入随访名单 <svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#arrow"></use></svg></a>
+            <a class="wei-btn wei-btn-ghost" href="evidence.html"><svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#book"></use></svg>查看循证依据</a>
           </div>
-          <div class="hero-note"><svg class="icon icon-sm" aria-hidden="true"><use href="images/wei-icons.svg#shield"></use></svg>规则引擎可完整演示 · 数据仅为课程样例</div>
+          <div class="wei-hero-note"><svg class="wei-icon wei-icon-sm" aria-hidden="true"><use href="images/wei-icons.svg#shield"></use></svg>规则引擎可完整演示 · 数据仅为课程样例</div>
         </div>
-        <div class="hero-visual">
-          <div class="visual-rings"></div>
-          <div class="visual-line one"></div>
-          <div class="visual-line two"></div>
-          <div class="visual-card primary">
-            <div class="row-between"><span class="tiny muted">当前患者</span><span data-home-risk></span></div>
-            <div class="row mt-12"><span class="avatar" data-home-avatar>王</span><div><div class="patient-name" data-home-name>正在加载…</div><div class="patient-meta" data-home-meta>连接数据库</div></div></div>
-            <div class="divider mt-12"></div>
-            <div class="visual-mini-row" data-home-complaint>正在读取患者档案</div>
+        <div class="wei-hero-visual">
+          <div class="wei-visual-rings"></div>
+          <div class="wei-visual-line wei-one"></div>
+          <div class="wei-visual-line wei-two"></div>
+          <div class="wei-visual-card wei-primary">
+            <div class="wei-row-between"><span class="wei-tiny wei-muted">当前患者</span><span data-home-risk></span></div>
+            <div class="wei-row wei-mt-12"><span class="wei-avatar" data-home-avatar>王</span><div><div class="wei-patient-name" data-home-name>正在加载…</div><div class="wei-patient-meta" data-home-meta>连接数据库</div></div></div>
+            <div class="wei-divider wei-mt-12"></div>
+            <div class="wei-visual-mini-row" data-home-complaint>正在读取患者档案</div>
           </div>
-          <div class="visual-card risk"><div class="row tiny danger"><svg class="icon icon-sm" aria-hidden="true"><use href="images/wei-icons.svg#warning"></use></svg>优先处理</div><div class="h4 mt-8" data-home-risk-note>风险提示</div><p class="tiny muted mt-4">建议尽快线下就医，携带完整药盒和最近化验单。</p></div>
-          <div class="visual-card evidence"><div class="row tiny green"><svg class="icon icon-sm" aria-hidden="true"><use href="images/wei-icons.svg#book"></use></svg>循证依据</div><div class="h4 mt-8" data-home-evidence>加载中</div><p class="tiny muted mt-4">点击进入证据详情。</p></div>
+          <div class="wei-visual-card wei-risk"><div class="wei-row wei-tiny wei-danger"><svg class="wei-icon wei-icon-sm" aria-hidden="true"><use href="images/wei-icons.svg#warning"></use></svg>优先处理</div><div class="wei-h4 wei-mt-8" data-home-risk-note>风险提示</div><p class="wei-tiny wei-muted wei-mt-4">建议尽快线下就医，携带完整药盒和最近化验单。</p></div>
+          <div class="wei-visual-card wei-evidence"><div class="wei-row wei-tiny wei-green"><svg class="wei-icon wei-icon-sm" aria-hidden="true"><use href="images/wei-icons.svg#book"></use></svg>循证依据</div><div class="wei-h4 wei-mt-8" data-home-evidence>加载中</div><p class="wei-tiny wei-muted wei-mt-4">点击进入证据详情。</p></div>
         </div>
       </section>
-      <div class="stats-strip reveal">
-        <div class="stat"><div class="stat-label">演示患者</div><div class="stat-value" data-stat-patients>—</div></div>
-        <div class="stat"><div class="stat-label">药物资料</div><div class="stat-value" data-stat-drugs>—</div></div>
-        <div class="stat"><div class="stat-label">循证证据</div><div class="stat-value" data-stat-evidence>—</div></div>
-        <div class="stat"><div class="stat-label">审计运行</div><div class="stat-value" data-stat-runs>—</div></div>
+      <div class="wei-stats-strip wei-reveal">
+        <div class="wei-stat"><div class="wei-stat-label">演示患者</div><div class="wei-stat-value" data-stat-patients>—</div></div>
+        <div class="wei-stat"><div class="wei-stat-label">药物资料</div><div class="wei-stat-value" data-stat-drugs>—</div></div>
+        <div class="wei-stat"><div class="wei-stat-label">循证证据</div><div class="wei-stat-value" data-stat-evidence>—</div></div>
+        <div class="wei-stat"><div class="wei-stat-label">审计运行</div><div class="wei-stat-value" data-stat-runs>—</div></div>
       </div>
-      <section class="section">
-        <div class="section-head"><div><h2 class="h2">为什么是用药安全</h2><p class="section-copy">风险往往藏在药物组合、剂量、肾功能和自行加服之间。</p></div></div>
-        <div class="card-grid">
-          <article class="card card-pad"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#warning"></use></svg></span><h3 class="h3 mt-16">风险藏在组合里</h3><p class="small ink-soft mt-8">抗凝、抗血小板与止痛药单独看都常见，叠加后却可能显著增加出血风险。</p></article>
-          <article class="card card-pad"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#book"></use></svg></span><h3 class="h3 mt-16">判断需要证据</h3><p class="small ink-soft mt-8">每条风险提示都能回溯到指南摘要、规则或检验指标。</p></article>
-          <article class="card card-pad"><span class="icon-box"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#shield"></use></svg></span><h3 class="h3 mt-16">输出需要守门</h3><p class="small ink-soft mt-8">危险症状优先转诊，不诊断疾病，也不提供处方剂量。</p></article>
+      <section class="wei-section">
+        <div class="wei-section-head"><div><h2 class="wei-h2">为什么是用药安全</h2><p class="wei-section-copy">风险往往藏在药物组合、剂量、肾功能和自行加服之间。</p></div></div>
+        <div class="wei-card-grid">
+          <article class="wei-card wei-card-pad"><span class="wei-icon-box"><svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#warning"></use></svg></span><h3 class="wei-h3 wei-mt-16">风险藏在组合里</h3><p class="wei-small wei-ink-soft wei-mt-8">抗凝、抗血小板与止痛药单独看都常见，叠加后却可能显著增加出血风险。</p></article>
+          <article class="wei-card wei-card-pad"><span class="wei-icon-box"><svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#book"></use></svg></span><h3 class="wei-h3 wei-mt-16">判断需要证据</h3><p class="wei-small wei-ink-soft wei-mt-8">每条风险提示都能回溯到指南摘要、规则或检验指标。</p></article>
+          <article class="wei-card wei-card-pad"><span class="wei-icon-box"><svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#shield"></use></svg></span><h3 class="wei-h3 wei-mt-16">输出需要守门</h3><p class="wei-small wei-ink-soft wei-mt-8">危险症状优先转诊，不诊断疾病，也不提供处方剂量。</p></article>
         </div>
       </section>
-      <section class="section">
-        <div class="section-head"><div><h2 class="h2">用药风险一览</h2><p class="section-copy">Canvas 根据接口返回的真实患者数据绘制风险分布。</p></div><span class="tag" data-home-updated>更新中</span></div>
-        <div class="panel card-pad canvas-wrap"><canvas class="risk-canvas" id="risk-canvas" aria-label="患者风险分布图"></canvas></div>
+      <section class="wei-section">
+        <div class="wei-section-head"><div><h2 class="wei-h2">用药风险一览</h2><p class="wei-section-copy">Canvas 根据接口返回的真实患者数据绘制风险分布。</p></div><span class="wei-tag" data-home-updated>更新中</span></div>
+        <div class="wei-panel wei-card-pad wei-canvas-wrap"><canvas class="wei-risk-canvas" id="wei-risk-canvas" aria-label="患者风险分布图"></canvas></div>
       </section>
-      <section class="section">
-        <div class="carousel-shell">
-          <div class="carousel-track" id="home-carousel">
-            <article class="carousel-slide"><div><div class="eyebrow">第一步</div><h3 class="h2 mt-12">核对真实用药</h3><p class="section-copy">把处方、自购药和家属补充的信息放入同一份清单。</p></div><div class="callout green"><div class="h4">统一来源</div><p class="small ink-soft mt-8">显示处方药、自行加服和保健品来源，避免重复用药。</p></div></article>
-            <article class="carousel-slide"><div><div class="eyebrow">第二步</div><h3 class="h2 mt-12">识别高风险组合</h3><p class="section-copy">规则引擎核查药物相互作用，并按肾功能、年龄和检验指标分层。</p></div><div class="callout amber"><div class="h4">优先处理</div><p class="small ink-soft mt-8">红旗症状优先转诊，风险提示不得淹没在普通建议里。</p></div></article>
-            <article class="carousel-slide"><div><div class="eyebrow">第三步</div><h3 class="h2 mt-12">保留证据和轨迹</h3><p class="section-copy">每次 AI 咨询都记录工具调用、安全级别和耗时，可进入轨迹回放。</p></div><div class="callout green"><div class="h4">可追溯</div><p class="small ink-soft mt-8">证据、规则和 AI 输出都能被复核。</p></div></article>
+      <section class="wei-section">
+        <div class="wei-carousel-shell">
+          <div class="wei-carousel-track" id="wei-home-carousel">
+            <article class="wei-carousel-slide"><div><div class="wei-eyebrow">第一步</div><h3 class="wei-h2 wei-mt-12">核对真实用药</h3><p class="wei-section-copy">把处方、自购药和家属补充的信息放入同一份清单。</p></div><div class="wei-callout wei-green"><div class="wei-h4">统一来源</div><p class="wei-small wei-ink-soft wei-mt-8">显示处方药、自行加服和保健品来源，避免重复用药。</p></div></article>
+            <article class="wei-carousel-slide"><div><div class="wei-eyebrow">第二步</div><h3 class="wei-h2 wei-mt-12">识别高风险组合</h3><p class="wei-section-copy">规则引擎核查药物相互作用，并按肾功能、年龄和检验指标分层。</p></div><div class="wei-callout wei-amber"><div class="wei-h4">优先处理</div><p class="wei-small wei-ink-soft wei-mt-8">红旗症状优先转诊，风险提示不得淹没在普通建议里。</p></div></article>
+            <article class="wei-carousel-slide"><div><div class="wei-eyebrow">第三步</div><h3 class="wei-h2 wei-mt-12">保留证据和轨迹</h3><p class="wei-section-copy">每次 AI 咨询都记录工具调用、安全级别和耗时，可进入轨迹回放。</p></div><div class="wei-callout wei-green"><div class="wei-h4">可追溯</div><p class="wei-small wei-ink-soft wei-mt-8">证据、规则和 AI 输出都能被复核。</p></div></article>
           </div>
-          <div class="carousel-dots" id="home-dots"></div>
+          <div class="wei-carousel-dots" id="wei-home-dots"></div>
         </div>
       </section>
     </main>

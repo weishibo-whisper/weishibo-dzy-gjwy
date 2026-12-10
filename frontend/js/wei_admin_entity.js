@@ -78,49 +78,49 @@ const weiEntityConfig = {
 let weiEntityState = { entity: '', page: 1, kw: '' };
 
 document.addEventListener('DOMContentLoaded', () => {
-  if (!WeiAdmin.guard()) return;
+  if (!weiAdmin.guard()) return;
   const entity = document.body.dataset.adminEntity;
   const config = weiEntityConfig[entity];
   if (!config) return;
   weiEntityState.entity = entity;
-  const content = WeiAdmin.shell(config.active, config.title, config.description, `<button class="btn btn-primary" id="entity-add" type="button">${Wei.icon('plus')}新增${config.label}</button>`);
-  content.innerHTML = '<div class="loading-block">正在读取管理数据…</div>';
-  document.querySelector('#entity-add').addEventListener('click', () => openForm(null));
-  loadEntity(content);
+  const content = weiAdmin.shell(config.active, config.title, config.description, `<button class="wei-btn wei-btn-primary" id="wei-entity-add" type="button">${Wei.icon('plus')}新增${config.label}</button>`);
+  content.innerHTML = '<div class="wei-loading-block">正在读取管理数据…</div>';
+  document.querySelector('#wei-entity-add').addEventListener('click', () => weiOpenForm(null));
+  weiLoadEntity(content);
 });
 
-async function loadEntity(content = document.querySelector('#admin-page-content')) {
+async function weiLoadEntity(content = document.querySelector('#wei-admin-page-content')) {
   const config = weiEntityConfig[weiEntityState.entity];
   try {
     const data = await Wei.api(`/admin/${weiEntityState.entity}?page=${weiEntityState.page}&size=8&kw=${encodeURIComponent(weiEntityState.kw)}`);
     content.innerHTML = `
-      <div class="toolbar"><label class="search-box">${Wei.icon('search')}<input class="input" id="entity-search" type="search" value="${Wei.escape(weiEntityState.kw)}" placeholder="搜索${config.label}…"></label><button class="btn btn-ghost" id="entity-search-btn" type="button">搜索</button></div>
-      <div class="panel"><div class="admin-table-head"><div><div class="h3">${config.title}列表</div><div class="tiny muted mt-4">接口返回 ${data.total} 条数据</div></div><span class="tag">需管理员 token</span></div><div class="table-scroll"><table class="data-table"><thead><tr>${config.columns.map(([, label]) => `<th>${label}</th>`).join('')}<th>操作</th></tr></thead><tbody id="entity-rows"></tbody></table></div><div id="entity-pagination"></div></div>`;
-    document.querySelector('#entity-rows').innerHTML = data.list.length ? data.list.map(row => `<tr>${config.columns.map(([key]) => `<td>${renderCell(key, row[key])}</td>`).join('')}<td><div class="admin-action-group"><button class="text-btn" data-edit="${Wei.escape(row.id)}">${Wei.icon('edit', 'icon-sm')}编辑</button><button class="text-btn danger-text" data-delete="${Wei.escape(row.id)}">${Wei.icon('trash', 'icon-sm')}删除</button></div></td></tr>`).join('') : `<tr><td colspan="${config.columns.length + 1}">没有找到数据</td></tr>`;
-    document.querySelector('#entity-pagination').append(WeiAdmin.pagination(data, page => {
+      <div class="wei-toolbar"><label class="wei-search-box">${Wei.icon('search')}<input class="wei-input" id="wei-entity-search" type="search" value="${Wei.escape(weiEntityState.kw)}" placeholder="搜索${config.label}…"></label><button class="wei-btn wei-btn-ghost" id="wei-entity-search-btn" type="button">搜索</button></div>
+      <div class="wei-panel"><div class="wei-admin-table-head"><div><div class="wei-h3">${config.title}列表</div><div class="wei-tiny wei-muted wei-mt-4">接口返回 ${data.total} 条数据</div></div><span class="wei-tag">需管理员 token</span></div><div class="wei-table-scroll"><table class="wei-data-table"><thead><tr>${config.columns.map(([, label]) => `<th>${label}</th>`).join('')}<th>操作</th></tr></thead><tbody id="wei-entity-rows"></tbody></table></div><div id="wei-entity-pagination"></div></div>`;
+    document.querySelector('#wei-entity-rows').innerHTML = data.list.length ? data.list.map(row => `<tr>${config.columns.map(([key]) => `<td>${weiRenderCell(key, row[key])}</td>`).join('')}<td><div class="wei-admin-action-group"><button class="wei-text-btn" data-edit="${Wei.escape(row.id)}">${Wei.icon('edit', 'icon-sm')}编辑</button><button class="wei-text-btn wei-danger-text" data-delete="${Wei.escape(row.id)}">${Wei.icon('trash', 'icon-sm')}删除</button></div></td></tr>`).join('') : `<tr><td colspan="${config.columns.length + 1}">没有找到数据</td></tr>`;
+    document.querySelector('#wei-entity-pagination').append(weiAdmin.pagination(data, page => {
       weiEntityState.page = page;
-      loadEntity(content);
+      weiLoadEntity(content);
     }));
-    const doSearch = () => {
-      weiEntityState.kw = document.querySelector('#entity-search').value.trim();
+    const weiDoSearch = () => {
+      weiEntityState.kw = document.querySelector('#wei-entity-search').value.trim();
       weiEntityState.page = 1;
-      loadEntity(content);
+      weiLoadEntity(content);
     };
-    document.querySelector('#entity-search-btn').addEventListener('click', doSearch);
-    document.querySelector('#entity-search').addEventListener('keydown', event => {
-      if (event.key === 'Enter') doSearch();
+    document.querySelector('#wei-entity-search-btn').addEventListener('click', weiDoSearch);
+    document.querySelector('#wei-entity-search').addEventListener('keydown', event => {
+      if (event.key === 'Enter') weiDoSearch();
     });
     document.querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', () => {
       const row = data.list.find(item => item.id === button.dataset.edit);
-      openForm(row);
+      weiOpenForm(row);
     }));
-    document.querySelectorAll('[data-delete]').forEach(button => button.addEventListener('click', () => deleteRow(button.dataset.delete, content)));
+    document.querySelectorAll('[data-delete]').forEach(button => button.addEventListener('click', () => weiDeleteRow(button.dataset.delete, content)));
   } catch (error) {
-    content.innerHTML = `<div class="empty-block">${Wei.escape(error.message)}</div>`;
+    content.innerHTML = `<div class="wei-empty-block">${Wei.escape(error.message)}</div>`;
   }
 }
 
-function renderCell(key, value) {
+function weiRenderCell(key, value) {
   if (key === 'riskText') {
     const level = String(value).includes('高') ? 'block' : String(value).includes('关注') ? 'notice' : 'ok';
     return Wei.riskBadge(level, value);
@@ -129,18 +129,18 @@ function renderCell(key, value) {
   return Wei.escape(String(value ?? ''));
 }
 
-function openForm(row) {
+function weiOpenForm(row) {
   const config = weiEntityConfig[weiEntityState.entity];
   let mask = document.querySelector('#entity-modal');
   if (!mask) {
     mask = document.createElement('div');
     mask.id = 'entity-modal';
-    mask.className = 'modal-mask';
+    mask.className = 'wei-modal-mask';
     document.body.append(mask);
   }
-  mask.innerHTML = `<form class="modal admin-modal-form"><div class="modal-head"><div class="h3">${row ? '编辑' : '新增'}${config.label}</div><button class="text-btn" type="button" data-close>关闭</button></div><div class="modal-body"><div class="form-grid">${config.fields.map(field => renderField(field, row)).join('')}</div></div><div class="modal-foot"><button class="btn btn-ghost" type="button" data-close>取消</button><button class="btn btn-primary" type="submit">保存</button></div></form>`;
-  mask.classList.add('open');
-  mask.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => mask.classList.remove('open')));
+  mask.innerHTML = `<form class="wei-modal wei-admin-modal-form"><div class="wei-modal-head"><div class="wei-h3">${row ? '编辑' : '新增'}${config.label}</div><button class="wei-text-btn" type="button" data-close>关闭</button></div><div class="wei-modal-body"><div class="wei-form-grid">${config.fields.map(field => weiRenderField(field, row)).join('')}</div></div><div class="wei-modal-foot"><button class="wei-btn wei-btn-ghost" type="button" data-close>取消</button><button class="wei-btn wei-btn-primary" type="submit">保存</button></div></form>`;
+  mask.classList.add('wei-open');
+  mask.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => mask.classList.remove('wei-open')));
   mask.querySelector('form').addEventListener('submit', async event => {
     event.preventDefault();
     const body = Object.fromEntries(new FormData(event.currentTarget));
@@ -152,35 +152,36 @@ function openForm(row) {
         await Wei.api(`/admin/${weiEntityState.entity}`, { method: 'POST', body });
         Wei.toast('新增成功');
       }
-      mask.classList.remove('open');
-      loadEntity();
+      mask.classList.remove('wei-open');
+      weiLoadEntity();
     } catch (error) {
       Wei.toast(error.message, 'error');
     }
   });
 }
 
-function renderField([key, label, type, required, options, extra = ''], row) {
+function weiRenderField([key, label, type, required, options, extra = ''], row) {
   const value = row?.[key] ?? '';
+  const weiExtra = extra ? `wei-${extra}` : '';
   if (type === 'textarea') {
-    return `<div class="${extra}"><label>${label}</label><textarea name="${key}" ${required ? 'required' : ''}>${Wei.escape(value)}</textarea></div>`;
+    return `<div class="${weiExtra}"><label>${label}</label><textarea name="${key}" ${required ? 'required' : ''}>${Wei.escape(value)}</textarea></div>`;
   }
   if (type === 'select') {
-    return `<div class="${extra}"><label>${label}</label><select class="select" name="${key}" ${required ? 'required' : ''} style="width:100%">${options.map(option => {
+    return `<div class="${weiExtra}"><label>${label}</label><select class="wei-select" name="${key}" ${required ? 'required' : ''} style="width:100%">${options.map(option => {
       const optionValue = Array.isArray(option) ? option[0] : option;
       const optionLabel = Array.isArray(option) ? option[1] : option;
       return `<option value="${Wei.escape(optionValue)}" ${String(value) === String(optionValue) ? 'selected' : ''}>${Wei.escape(optionLabel)}</option>`;
     }).join('')}</select></div>`;
   }
-  return `<div class="${extra}"><label>${label}</label><input class="input" name="${key}" type="${type}" value="${Wei.escape(value)}" ${required ? 'required' : ''} ${row && key === 'id' ? 'readonly' : ''}></div>`;
+  return `<div class="${weiExtra}"><label>${label}</label><input class="wei-input" name="${key}" type="${type}" value="${Wei.escape(value)}" ${required ? 'required' : ''} ${row && key === 'id' ? 'readonly' : ''}></div>`;
 }
 
-async function deleteRow(id, content) {
+async function weiDeleteRow(id, content) {
   if (!confirm(`确定删除 ${id} 吗？`)) return;
   try {
     await Wei.api(`/admin/${weiEntityState.entity}/${encodeURIComponent(id)}`, { method: 'DELETE' });
     Wei.toast('删除成功');
-    loadEntity(content);
+    weiLoadEntity(content);
   } catch (error) {
     Wei.toast(error.message, 'error');
   }

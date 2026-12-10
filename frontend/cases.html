@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+姓名：魏士博 | 学号：24002060412 |
+时间：2026-12-10 | 大模型：Codex
+-->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
@@ -9,24 +13,24 @@
   </head>
   <body data-page="cases">
     <div data-wei-header></div>
-    <main id="main" class="main-shell page">
-      <div class="page-head"><div><h1 class="page-title">随访名单</h1><p class="page-desc">集中查看患者用药数量、关键指标和风险等级。支持姓名、疾病与地区搜索。</p></div><a class="btn btn-primary" href="register.html"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#plus"></use></svg>新增账号</a></div>
-      <div class="toolbar">
-        <label class="search-box"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#search"></use></svg><input class="input" id="case-search" type="search" placeholder="搜索姓名、疾病或地区…"></label>
-        <select class="select" id="risk-filter"><option value="">全部风险</option><option value="block">高风险</option><option value="notice">需关注</option><option value="ok">低风险</option></select>
-        <button class="btn btn-ghost" id="case-refresh" type="button"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#activity"></use></svg>刷新</button>
+    <main id="wei-main" class="wei-main-shell wei-page">
+      <div class="wei-page-head"><div><h1 class="wei-page-title">随访名单</h1><p class="wei-page-desc">集中查看患者用药数量、关键指标和风险等级。支持姓名、疾病与地区搜索。</p></div><a class="wei-btn wei-btn-primary" href="register.html"><svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#plus"></use></svg>新增账号</a></div>
+      <div class="wei-toolbar">
+        <label class="wei-search-box"><svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#search"></use></svg><input class="wei-input" id="wei-case-search" type="search" placeholder="搜索姓名、疾病或地区…"></label>
+        <select class="wei-select" id="wei-risk-filter"><option value="">全部风险</option><option value="block">高风险</option><option value="notice">需关注</option><option value="ok">低风险</option></select>
+        <button class="wei-btn wei-btn-ghost" id="wei-case-refresh" type="button"><svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#activity"></use></svg>刷新</button>
       </div>
-      <div class="search-history" id="search-history" hidden></div>
-      <div class="list-layout">
-        <div class="case-list" id="case-list"><div class="loading-block">正在读取患者数据…</div></div>
-        <aside class="summary-card">
-          <div class="h4">风险概览</div><p class="tiny muted mt-4">由数据库接口实时统计</p>
-          <div class="mt-16" id="case-summary"></div>
-          <div class="risk-bars" id="risk-bars"></div>
-          <div class="callout amber mt-20"><div class="h4">处理原则</div><p class="tiny ink-soft mt-4">红旗症状优先线下就医，药物调整交由医生复核。</p></div>
+      <div class="wei-search-history" id="wei-search-history" hidden></div>
+      <div class="wei-list-layout">
+        <div class="wei-case-list" id="wei-case-list"><div class="wei-loading-block">正在读取患者数据…</div></div>
+        <aside class="wei-summary-card">
+          <div class="wei-h4">风险概览</div><p class="wei-tiny wei-muted wei-mt-4">由数据库接口实时统计</p>
+          <div class="wei-mt-16" id="wei-case-summary"></div>
+          <div class="wei-risk-bars" id="wei-risk-bars"></div>
+          <div class="wei-callout wei-amber wei-mt-20"><div class="wei-h4">处理原则</div><p class="wei-tiny wei-ink-soft wei-mt-4">红旗症状优先线下就医，药物调整交由医生复核。</p></div>
         </aside>
       </div>
-      <div class="pagination" id="case-pagination"></div>
+      <div class="wei-pagination" id="wei-case-pagination"></div>
     </main>
     <div data-wei-footer></div>
     <script src="js/wei_common.js"></script>

@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+姓名：魏士博 | 学号：24002060412 |
+时间：2026-12-10 | 大模型：Codex
+-->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
@@ -9,9 +13,9 @@
   </head>
   <body data-page="register">
     <div data-wei-header></div>
-    <main id="main" class="auth-page">
-      <section class="auth-brand"><div class="auth-copy"><div class="eyebrow">Create Account</div><h1 class="auth-title">建立你的用药安全随访工作区。</h1><p class="lead">密码使用 bcrypt 加密存储，登录状态通过 JWT 保持 7 天。</p></div><p class="footer-note">课程演示数据，不构成临床依据。</p></section>
-      <section class="auth-form-wrap"><form class="auth-form" id="register-form"><div class="eyebrow">Create Account</div><h2 class="h2 mt-12">注册新账号</h2><div class="form-row"><label class="label">姓名</label><input class="input" name="fullName" required placeholder="请输入姓名"></div><div class="form-row"><label class="label">用户名</label><input class="input" name="username" required pattern="[A-Za-z0-9_]{4,20}" placeholder="4–20 位字母、数字或下划线"></div><div class="form-row"><label class="label">邮箱</label><input class="input" name="email" type="email" required placeholder="name@example.com"></div><div class="form-row"><label class="label">密码</label><input class="input" name="password" type="password" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,32}" placeholder="至少 8 位，包含字母和数字"></div><div class="form-row"><label class="label">确认密码</label><input class="input" name="confirmPassword" type="password" required minlength="8" placeholder="再次输入密码"></div><label class="check small"><input type="checkbox" required>我已阅读课程演示与免责声明</label><div class="form-error" id="form-error" hidden></div><button class="btn btn-primary mt-20" type="submit" style="width:100%">创建账号</button><p class="small muted mt-16" style="text-align:center">已有账号？<a class="green" href="login.html">返回登录</a></p></form></section>
+    <main id="wei-main" class="wei-auth-page">
+      <section class="wei-auth-brand"><div class="wei-auth-copy"><div class="wei-eyebrow">Create Account</div><h1 class="wei-auth-title">建立你的用药安全随访工作区。</h1><p class="wei-lead">密码使用 bcrypt 加密存储，登录状态通过 JWT 保持 7 天。</p></div><p class="wei-footer-note">课程演示数据，不构成临床依据。</p></section>
+      <section class="wei-auth-form-wrap"><form class="wei-auth-form" id="wei-register-form"><div class="wei-eyebrow">Create Account</div><h2 class="wei-h2 wei-mt-12">注册新账号</h2><div class="wei-form-row"><label class="wei-label">姓名</label><input class="wei-input" name="fullName" required placeholder="请输入姓名"></div><div class="wei-form-row"><label class="wei-label">用户名</label><input class="wei-input" name="username" required pattern="[A-Za-z0-9_]{4,20}" placeholder="4–20 位字母、数字或下划线"></div><div class="wei-form-row"><label class="wei-label">邮箱</label><input class="wei-input" name="email" type="email" required placeholder="name@example.com"></div><div class="wei-form-row"><label class="wei-label">密码</label><input class="wei-input" name="password" type="password" required minlength="8" pattern="(?=.*[A-Za-z])(?=.*\d).{8,32}" placeholder="至少 8 位，包含字母和数字"></div><div class="wei-form-row"><label class="wei-label">确认密码</label><input class="wei-input" name="confirmPassword" type="password" required minlength="8" placeholder="再次输入密码"></div><label class="wei-check wei-small"><input type="checkbox" required>我已阅读课程演示与免责声明</label><div class="wei-form-error" id="wei-form-error" hidden></div><button class="wei-btn wei-btn-primary wei-mt-20" type="submit" style="width:100%">创建账号</button><p class="wei-small wei-muted wei-mt-16" style="text-align:center">已有账号？<a class="wei-green" href="login.html">返回登录</a></p></form></section>
     </main>
     <script src="js/wei_common.js"></script>
     <script src="js/wei_auth.js"></script>

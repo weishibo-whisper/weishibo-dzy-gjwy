@@ -4,8 +4,8 @@
 */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const login = document.querySelector('#login-form');
-  const register = document.querySelector('#register-form');
+  const login = document.querySelector('#wei-login-form');
+  const register = document.querySelector('#wei-register-form');
   if (login) {
     login.addEventListener('submit', async event => {
       event.preventDefault();
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         login.reportValidity();
         return;
       }
-      const error = document.querySelector('#form-error');
+      const error = document.querySelector('#wei-form-error');
       error.hidden = true;
       try {
         const data = await Wei.api('/auth/login', {
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         register.reportValidity();
         return;
       }
-      const error = document.querySelector('#form-error');
+      const error = document.querySelector('#wei-form-error');
       error.hidden = true;
       const formData = new FormData(register);
       const body = Object.fromEntries(formData);

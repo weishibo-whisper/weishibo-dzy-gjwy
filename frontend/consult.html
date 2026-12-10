@@ -1,4 +1,8 @@
 <!doctype html>
+<!--
+姓名：魏士博 | 学号：24002060412 |
+时间：2026-12-10 | 大模型：Codex
+-->
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8">
@@ -9,16 +13,16 @@
   </head>
   <body data-page="cases">
     <div data-wei-header></div>
-    <main id="main" class="main-shell page">
-      <div class="page-head"><div><div class="breadcrumb"><a id="consult-back" href="cases.html">随访名单</a><span>›</span><span>智能诊台</span></div><h1 class="page-title">智能诊台</h1><p class="page-desc">输入主诉或用药疑问，系统会结合患者用药和规则引擎生成安全提示。</p></div><span class="risk-badge ok" id="consult-mode">规则引擎</span></div>
-      <div class="chat-layout">
-        <div class="panel chat-panel"><div class="panel-head"><div class="h3">患者档案</div><a class="text-btn" id="patient-link" href="cases.html">详情</a></div><div class="panel-body" id="consult-patient"><div class="loading-block">加载中…</div></div></div>
-        <div class="panel chat-panel">
-          <div class="panel-head"><div><div class="h3">用药安全问答</div><div class="tiny muted mt-4">AI 结果需由医生复核</div></div><span class="risk-badge ok">安全守门开启</span></div>
-          <div class="chat-log" id="chat-log"><div class="message ai">请描述症状或提问，例如“牙龈出血、大便发黑，是不是止痛药引起的？”</div></div>
-          <form class="composer" id="consult-form"><textarea class="textarea" id="consult-input" placeholder="描述症状、用药问题或检验结果…" required></textarea><button class="btn btn-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="images/wei-icons.svg#arrow"></use></svg>发送</button></form>
+    <main id="wei-main" class="wei-main-shell wei-page">
+      <div class="wei-page-head"><div><div class="wei-breadcrumb"><a id="wei-consult-back" href="cases.html">随访名单</a><span>›</span><span>智能诊台</span></div><h1 class="wei-page-title">智能诊台</h1><p class="wei-page-desc">输入主诉或用药疑问，系统会结合患者用药和规则引擎生成安全提示。</p></div><span class="wei-risk-badge wei-ok" id="wei-consult-mode">规则引擎</span></div>
+      <div class="wei-chat-layout">
+        <div class="wei-panel wei-chat-panel"><div class="wei-panel-head"><div class="wei-h3">患者档案</div><a class="wei-text-btn" id="wei-patient-link" href="cases.html">详情</a></div><div class="wei-panel-body" id="wei-consult-patient"><div class="wei-loading-block">加载中…</div></div></div>
+        <div class="wei-panel wei-chat-panel">
+          <div class="wei-panel-head"><div><div class="wei-h3">用药安全问答</div><div class="wei-tiny wei-muted wei-mt-4">AI 结果需由医生复核</div></div><span class="wei-risk-badge wei-ok">安全守门开启</span></div>
+          <div class="wei-chat-log" id="wei-chat-log"><div class="wei-message wei-ai">请描述症状或提问，例如“牙龈出血、大便发黑，是不是止痛药引起的？”</div></div>
+          <form class="wei-composer" id="wei-consult-form"><textarea class="wei-textarea" id="wei-consult-input" placeholder="描述症状、用药问题或检验结果…" required></textarea><button class="wei-btn wei-btn-primary" type="submit"><svg class="wei-icon" aria-hidden="true"><use href="images/wei-icons.svg#arrow"></use></svg>发送</button></form>
         </div>
-        <div class="stack-12"><div class="panel"><div class="panel-head"><div class="h3">风险提示</div></div><div class="panel-body" id="consult-risk"><p class="small muted">提交问题后显示相互作用与安全级别。</p></div></div><div class="callout amber"><div class="h4">安全边界</div><p class="tiny ink-soft mt-4">系统不诊断疾病，不提供处方剂量。出现急症请立即线下就医。</p></div></div>
+        <div class="wei-stack-12"><div class="wei-panel"><div class="wei-panel-head"><div class="wei-h3">风险提示</div></div><div class="wei-panel-body" id="wei-consult-risk"><p class="wei-small wei-muted">提交问题后显示相互作用与安全级别。</p></div></div><div class="wei-callout wei-amber"><div class="wei-h4">安全边界</div><p class="wei-tiny wei-ink-soft wei-mt-4">系统不诊断疾病，不提供处方剂量。出现急症请立即线下就医。</p></div></div>
       </div>
     </main>
     <div data-wei-footer></div>

@@ -52,6 +52,7 @@ GET /api/stats/public
 
 ```text
 GET /api/patients?page=1&size=8&kw=王&risk=block
+GET /api/patients/search?kw=王&page=1&size=8
 ```
 
 参数：
@@ -74,6 +75,7 @@ GET /api/patients/p-001
 
 ```text
 GET /api/evidence?page=1&size=8&kw=出血&category=相互作用
+GET /api/evidence/search?kw=出血&page=1&size=8
 ```
 
 ## 证据详情

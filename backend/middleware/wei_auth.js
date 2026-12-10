@@ -3,7 +3,7 @@
 时间：2026-12-10 | 大模型：Codex
 */
 
-const jwt = require('jsonwebtoken');
+const weiJwt = require('jsonwebtoken');
 const { weiFail } = require('../utils');
 
 function weiReadToken(req) {
@@ -16,7 +16,7 @@ function weiAuth(requiredRole = '') {
     const token = weiReadToken(req);
     if (!token) return weiFail(res, '未登录', 401, 401);
     try {
-      const user = jwt.verify(token, process.env.JWT_SECRET || 'wei-dev-secret');
+      const user = weiJwt.verify(token, process.env.JWT_SECRET || 'wei-dev-secret');
       if (requiredRole && user.role !== requiredRole) {
         return weiFail(res, '无权访问', 403, 403);
       }
@@ -34,7 +34,7 @@ function weiSignUser(user) {
     username: user.wei_username,
     role: user.wei_role
   };
-  return jwt.sign(
+  return weiJwt.sign(
     payload,
     process.env.JWT_SECRET || 'wei-dev-secret',
     { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }

@@ -4,12 +4,12 @@
 */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const form = document.querySelector('#admin-auth-form');
+  const form = document.querySelector('#wei-admin-auth-form');
   if (!form) return;
   const mode = form.dataset.mode;
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    const error = document.querySelector('#form-error');
+    const error = document.querySelector('#wei-form-error');
     error.hidden = true;
     if (!form.checkValidity()) {
       form.reportValidity();

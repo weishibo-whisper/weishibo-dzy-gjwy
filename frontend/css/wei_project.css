@@ -3,11 +3,11 @@
 时间：2026-12-10 | 大模型：Codex
 */
 
-html.bigtext {
+html.wei-bigtext {
   font-size: 18px;
 }
 
-.site-header.scrolled {
+.wei-site-header.wei-scrolled {
   box-shadow: 0 1px 14px rgba(24, 27, 26, 0.06);
 }
 
@@ -35,7 +35,7 @@ html.bigtext {
   display: none;
 }
 
-.wei-backtop.show {
+.wei-backtop.wei-show {
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
@@ -65,18 +65,18 @@ html.bigtext {
   transition: 180ms var(--ease);
 }
 
-.wei-toast.show {
+.wei-toast.wei-show {
   opacity: 1;
   transform: translateY(0);
 }
 
-.wei-toast.error {
+.wei-toast.wei-error {
   border-color: #e9b7b7;
   color: var(--danger);
 }
 
-.loading-block,
-.empty-block {
+.wei-loading-block,
+.wei-empty-block {
   display: grid;
   min-height: 180px;
   place-items: center;
@@ -86,15 +86,15 @@ html.bigtext {
   font-size: 12px;
 }
 
-.table-scroll {
+.wei-table-scroll {
   overflow-x: auto;
 }
 
-.pagination button {
+.wei-pagination button {
   cursor: pointer;
 }
 
-.modal-mask {
+.wei-modal-mask {
   position: fixed;
   inset: 0;
   z-index: 70;
@@ -104,11 +104,11 @@ html.bigtext {
   padding: 24px;
 }
 
-.modal-mask.open {
+.wei-modal-mask.wei-open {
   display: grid;
 }
 
-.modal {
+.wei-modal {
   width: min(640px, 100%);
   max-height: calc(100vh - 48px);
   overflow-y: auto;
@@ -118,7 +118,7 @@ html.bigtext {
   box-shadow: 0 24px 70px rgba(24, 27, 26, 0.2);
 }
 
-.modal-head {
+.wei-modal-head {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -131,11 +131,11 @@ html.bigtext {
   padding: 12px 18px;
 }
 
-.modal-body {
+.wei-modal-body {
   padding: 18px;
 }
 
-.modal-foot {
+.wei-modal-foot {
   position: sticky;
   bottom: 0;
   display: flex;
@@ -146,56 +146,56 @@ html.bigtext {
   padding: 12px 18px;
 }
 
-.form-grid {
+.wei-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 
-.form-grid .full {
+.wei-form-grid .wei-full {
   grid-column: 1 / -1;
 }
 
-.textarea {
+.wei-textarea {
   width: 100%;
   min-height: 100px;
 }
 
-.canvas-wrap {
+.wei-canvas-wrap {
   min-height: 260px;
 }
 
-.visual-card.primary .visual-mini-row,
-.visual-card.evidence .h4 {
+.wei-visual-card.wei-primary .wei-visual-mini-row,
+.wei-visual-card.wei-evidence .wei-h4 {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
 
-.visual-card.primary {
+.wei-visual-card.wei-primary {
   top: 34px;
   left: 28px;
   width: 270px;
 }
 
-.visual-card.risk {
+.wei-visual-card.wei-risk {
   right: 20px;
   bottom: 28px;
   width: 205px;
 }
 
-.visual-card.evidence {
+.wei-visual-card.wei-evidence {
   left: 24px;
   bottom: 28px;
   width: 195px;
 }
 
-.donut::after {
+.wei-donut::after {
   content: none;
 }
 
-.donut-center {
+.wei-donut-center {
   display: grid;
   width: 91px;
   height: 91px;
@@ -206,23 +206,23 @@ html.bigtext {
   gap: 2px;
 }
 
-.donut-center strong {
+.wei-donut-center strong {
   font-family: "Consolas", monospace;
   font-size: 22px;
 }
 
-.donut-center small {
+.wei-donut-center small {
   color: var(--ink-mute);
   font-size: 9px;
 }
 
-.risk-canvas {
+.wei-risk-canvas {
   display: block;
   width: 100%;
   height: 260px;
 }
 
-.carousel-shell {
+.wei-carousel-shell {
   position: relative;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -230,12 +230,12 @@ html.bigtext {
   overflow: hidden;
 }
 
-.carousel-track {
+.wei-carousel-track {
   display: flex;
   transition: transform 500ms var(--ease);
 }
 
-.carousel-slide {
+.wei-carousel-slide {
   display: grid;
   min-width: 100%;
   grid-template-columns: 1fr 1fr;
@@ -243,7 +243,7 @@ html.bigtext {
   padding: 28px;
 }
 
-.carousel-dots {
+.wei-carousel-dots {
   display: flex;
   justify-content: center;
   gap: 6px;
@@ -251,7 +251,7 @@ html.bigtext {
   padding: 10px;
 }
 
-.carousel-dot {
+.wei-carousel-dot {
   width: 7px;
   height: 7px;
   border: 0;
@@ -260,26 +260,26 @@ html.bigtext {
   cursor: pointer;
 }
 
-.carousel-dot.active {
+.wei-carousel-dot.wei-active {
   background: var(--green);
 }
 
-.chat-message.user {
+.wei-chat-message.wei-user {
   margin-left: auto;
 }
 
-.chat-message.ai {
+.wei-chat-message.wei-ai {
   margin-right: auto;
 }
 
-.search-history {
+.wei-search-history {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 12px;
 }
 
-.search-history button {
+.wei-search-history button {
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--raised);
@@ -289,7 +289,7 @@ html.bigtext {
   font-size: 10px;
 }
 
-.admin-modal-form label {
+.wei-admin-modal-form label {
   display: block;
   margin-bottom: 5px;
   color: var(--ink-soft);
@@ -297,7 +297,7 @@ html.bigtext {
   font-weight: 650;
 }
 
-.admin-modal-form textarea {
+.wei-admin-modal-form textarea {
   width: 100%;
   min-height: 92px;
   border: 1px solid var(--line-strong);
@@ -305,18 +305,18 @@ html.bigtext {
   padding: 9px;
 }
 
-.admin-action-group {
+.wei-admin-action-group {
   display: flex;
   gap: 7px;
 }
 
-.danger-text {
+.wei-danger-text {
   color: var(--danger);
 }
 
 @media (max-width: 900px) {
-  .form-grid,
-  .carousel-slide {
+  .wei-form-grid,
+  .wei-carousel-slide {
     grid-template-columns: 1fr;
   }
 }

@@ -4,38 +4,38 @@
 */
 
 document.addEventListener('DOMContentLoaded', async () => {
-  if (!WeiAdmin.guard()) return;
-  const content = WeiAdmin.shell(
+  if (!weiAdmin.guard()) return;
+  const content = weiAdmin.shell(
     'dashboard',
     '仪表盘',
     '统计患者风险、内容数量与近期咨询趋势，图表由后端统计接口真实数据驱动。',
-    `<button class="btn btn-ghost" id="refresh-stats" type="button">${Wei.icon('activity')}刷新数据</button>`
+    `<button class="wei-btn wei-btn-ghost" id="wei-refresh-stats" type="button">${Wei.icon('activity')}刷新数据</button>`
   );
-  content.innerHTML = '<div class="loading-block">正在加载统计数据…</div>';
+  content.innerHTML = '<div class="wei-loading-block">正在加载统计数据…</div>';
   await loadDashboard(content);
-  document.querySelector('#refresh-stats').addEventListener('click', () => loadDashboard(content));
+  document.querySelector('#wei-refresh-stats').addEventListener('click', () => loadDashboard(content));
 });
 
 async function loadDashboard(content) {
   try {
     const stats = await Wei.api('/admin/stats');
     content.innerHTML = `
-      <div class="metrics-grid">
-        ${[['患者总数', stats.patients, '数据库记录'], ['药物资料', stats.drugs, '基础药物库'], ['循证证据', stats.evidence, '可维护资料'], ['咨询运行', stats.runs, '审计记录']].map(([label, value, note]) => `<div class="metric-card"><div class="stat-label">${label}</div><div class="metric-value">${value}</div><div class="tiny muted mt-4">${note}</div></div>`).join('')}
+      <div class="wei-metrics-grid">
+        ${[['患者总数', stats.patients, '数据库记录'], ['药物资料', stats.drugs, '基础药物库'], ['循证证据', stats.evidence, '可维护资料'], ['咨询运行', stats.runs, '审计记录']].map(([label, value, note]) => `<div class="wei-metric-card"><div class="wei-stat-label">${label}</div><div class="wei-metric-value">${value}</div><div class="wei-tiny wei-muted wei-mt-4">${note}</div></div>`).join('')}
       </div>
-      <div class="chart-grid">
-        <div class="panel"><div class="panel-head"><div><div class="h3">近 7 天咨询次数</div><div class="tiny muted mt-4">来自 wei_audit_runs</div></div><span class="tag">GET /api/admin/stats</span></div><div class="chart" style="padding:16px"><canvas id="trend-canvas" class="risk-canvas"></canvas></div></div>
-        <div class="panel"><div class="panel-head"><div class="h3">患者风险分布</div><span class="tag">实时</span></div><div class="donut-wrap"><div id="risk-donut" class="donut"></div><div id="risk-legend" class="legend"></div></div></div>
+      <div class="wei-chart-grid">
+        <div class="wei-panel"><div class="wei-panel-head"><div><div class="wei-h3">近 7 天咨询次数</div><div class="wei-tiny wei-muted wei-mt-4">来自 wei_audit_runs</div></div><span class="wei-tag">GET /api/admin/stats</span></div><div class="wei-chart" style="padding:16px"><canvas id="wei-trend-canvas" class="wei-risk-canvas"></canvas></div></div>
+        <div class="wei-panel"><div class="wei-panel-head"><div class="wei-h3">患者风险分布</div><span class="wei-tag">实时</span></div><div class="wei-donut-wrap"><div id="wei-risk-donut" class="wei-donut"></div><div id="wei-risk-legend" class="wei-legend"></div></div></div>
       </div>
-      <div class="panel"><div class="panel-head"><div class="h3">快捷管理</div></div><div class="panel-body"><div class="card-grid">${[['患者档案','admin-cases.html','users'],['药物资料','admin-drugs.html','pill'],['循证证据','admin-evidence.html','book']].map(([title, href, icon]) => `<a class="card card-pad card-hover" href="${href}"><span class="icon-box">${Wei.icon(icon)}</span><h3 class="h3 mt-16">${title}</h3><p class="small muted mt-8">进入${title}列表，支持搜索、分页和 CRUD。</p></a>`).join('')}</div></div></div>`;
-    drawTrend(document.querySelector('#trend-canvas'), stats.consultationTrend || []);
-    drawDonut(stats.riskDistribution || []);
+      <div class="wei-panel"><div class="wei-panel-head"><div class="wei-h3">快捷管理</div></div><div class="wei-panel-body"><div class="wei-card-grid">${[['患者档案','admin-cases.html','users'],['药物资料','admin-drugs.html','pill'],['循证证据','admin-evidence.html','book']].map(([title, href, icon]) => `<a class="wei-card wei-card-pad wei-card-hover" href="${href}"><span class="wei-icon-box">${Wei.icon(icon)}</span><h3 class="wei-h3 wei-mt-16">${title}</h3><p class="wei-small wei-muted wei-mt-8">进入${title}列表，支持搜索、分页和 CRUD。</p></a>`).join('')}</div></div></div>`;
+    weiDrawTrend(document.querySelector('#wei-trend-canvas'), stats.consultationTrend || []);
+    weiDrawDonut(stats.riskDistribution || []);
   } catch (error) {
-    content.innerHTML = `<div class="empty-block">${Wei.escape(error.message)}</div>`;
+    content.innerHTML = `<div class="wei-empty-block">${Wei.escape(error.message)}</div>`;
   }
 }
 
-function drawTrend(canvas, rows) {
+function weiDrawTrend(canvas, rows) {
   const dpr = window.devicePixelRatio || 1;
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -78,15 +78,15 @@ function drawTrend(canvas, rows) {
   });
 }
 
-function drawDonut(rows) {
+function weiDrawDonut(rows) {
   const count = { block: 0, notice: 0, ok: 0 };
   rows.forEach(item => { count[item.level] = Number(item.count); });
   const total = count.block + count.notice + count.ok || 1;
   const block = count.block / total * 100;
   const notice = (count.block + count.notice) / total * 100;
-  const donut = document.querySelector('#risk-donut');
+  const donut = document.querySelector('#wei-risk-donut');
   donut.style.background = `conic-gradient(var(--danger) 0 ${block}%, var(--warn) ${block}% ${notice}%, var(--green) ${notice}% 100%)`;
-  donut.innerHTML = `<span class="donut-center"><strong>${total}</strong><small>次运行</small></span>`;
-  document.querySelector('#risk-legend').innerHTML = [['高风险', count.block, 'var(--danger)'], ['需关注', count.notice, 'var(--warn)'], ['低风险', count.ok, 'var(--green)']].map(([label, value, color]) => `<div class="legend-item"><span class="legend-name"><span class="legend-dot" style="background:${color}"></span>${label}</span><strong class="mono">${value}</strong></div>`).join('');
+  donut.innerHTML = `<span class="wei-donut-center"><strong>${total}</strong><small>次运行</small></span>`;
+  document.querySelector('#wei-risk-legend').innerHTML = [['高风险', count.block, 'var(--danger)'], ['需关注', count.notice, 'var(--warn)'], ['低风险', count.ok, 'var(--green)']].map(([label, value, color]) => `<div class="wei-legend-item"><span class="wei-legend-name"><span class="wei-legend-dot" style="background:${color}"></span>${label}</span><strong class="wei-mono">${value}</strong></div>`).join('');
 }
 

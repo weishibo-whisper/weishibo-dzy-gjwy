@@ -3,15 +3,15 @@
 时间：2026-12-10 | 大模型：Codex
 */
 
-const path = require('node:path');
-const dotenv = require('dotenv');
-const mysql = require('mysql2/promise');
+const weiPath = require('node:path');
+const weiDotenv = require('dotenv');
+const weiMysql = require('mysql2/promise');
 
-dotenv.config({ path: path.join(__dirname, '..', '.env') });
+weiDotenv.config({ path: weiPath.join(__dirname, '..', '.env') });
 
-const localHosts = new Set(['127.0.0.1', 'localhost', '::1']);
+const weiLocalHosts = new Set(['127.0.0.1', 'localhost', '::1']);
 
-const weiPool = mysql.createPool({
+const weiPool = weiMysql.createPool({
   host: process.env.DB_HOST || '127.0.0.1',
   port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || 'root',
@@ -23,7 +23,7 @@ const weiPool = mysql.createPool({
   charset: 'utf8mb4',
   allowPublicKeyRetrieval:
     process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL !== 'false' &&
-    localHosts.has(process.env.DB_HOST || '127.0.0.1')
+    weiLocalHosts.has(process.env.DB_HOST || '127.0.0.1')
 });
 
 async function weiCheckDatabase() {

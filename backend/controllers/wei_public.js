@@ -204,7 +204,7 @@ function weiAudit(row) {
     confidence: Number(row.wei_confidence),
     durationMs: row.wei_duration_ms,
     startedAt: row.wei_started_at,
-    trace: parseJson(row.wei_trace_json, [])
+    trace: weiParseJson(row.wei_trace_json, [])
   };
 }
 
@@ -237,7 +237,7 @@ async function weiPublicStats(_req, res) {
   });
 }
 
-function parseJson(text, fallback) {
+function weiParseJson(text, fallback) {
   try {
     return JSON.parse(text);
   } catch {

@@ -3,18 +3,20 @@
 时间：2026-12-10 | 大模型：Codex
 */
 
-const express = require('express');
+const weiExpress = require('express');
 const { weiAsync } = require('../utils');
-const controller = require('../controllers/wei_public');
+const weiController = require('../controllers/wei_public');
 
-const router = express.Router();
-router.get('/stats/public', weiAsync(controller.weiPublicStats));
-router.get('/patients', weiAsync(controller.weiListPatients));
-router.get('/patients/:id', weiAsync(controller.weiGetPatient));
-router.get('/evidence', weiAsync(controller.weiListEvidence));
-router.get('/evidence/:id', weiAsync(controller.weiGetEvidence));
-router.get('/audit', weiAsync(controller.weiListAudits));
-router.get('/audit/:runId', weiAsync(controller.weiGetAudit));
+const weiRouter = weiExpress.Router();
+weiRouter.get('/stats/public', weiAsync(weiController.weiPublicStats));
+weiRouter.get('/patients', weiAsync(weiController.weiListPatients));
+weiRouter.get('/patients/search', weiAsync(weiController.weiListPatients));
+weiRouter.get('/patients/:id', weiAsync(weiController.weiGetPatient));
+weiRouter.get('/evidence', weiAsync(weiController.weiListEvidence));
+weiRouter.get('/evidence/search', weiAsync(weiController.weiListEvidence));
+weiRouter.get('/evidence/:id', weiAsync(weiController.weiGetEvidence));
+weiRouter.get('/audit', weiAsync(weiController.weiListAudits));
+weiRouter.get('/audit/:runId', weiAsync(weiController.weiGetAudit));
 
-module.exports = router;
+module.exports = weiRouter;
 

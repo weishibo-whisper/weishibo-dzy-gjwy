@@ -155,4 +155,6 @@ LLM_API_KEY=模型访问密钥
 - 未登录访问 `/api/admin/stats` 返回 HTTP 401。
 - 管理员登录、仪表盘统计、患者列表和药物 CRUD 已实测。
 - AI 诊台可通过规则引擎识别红旗症状并写入审计轨迹。
+- `npm run test:llm` 已完成真实 DeepSeek 连通性测试。
+- 真实模型咨询接口实测返回 `mode=llm`，红旗症状返回 `block`。
 

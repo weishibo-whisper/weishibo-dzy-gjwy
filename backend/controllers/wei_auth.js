@@ -3,7 +3,7 @@
 时间：2026-12-10 | 大模型：Codex
 */
 
-const bcrypt = require('bcryptjs');
+const weiBcrypt = require('bcryptjs');
 const { weiPool } = require('../config/wei_db');
 const { weiSignUser } = require('../middleware/wei_auth');
 const { weiOk, weiFail } = require('../utils');
@@ -38,7 +38,7 @@ async function weiRegister(req, res, role = 'user') {
     [username, email]
   );
   if (exists.length) return weiFail(res, '用户名或邮箱已存在', 409, 409);
-  const hash = await bcrypt.hash(password, 10);
+  const hash = await weiBcrypt.hash(password, 10);
   const [result] = await weiPool.query(
     `INSERT INTO wei_users
      (wei_username, wei_email, wei_password_hash, wei_full_name, wei_role)
@@ -61,7 +61,7 @@ async function weiLogin(req, res, requiredRole = '') {
      WHERE wei_username=? OR wei_email=? LIMIT 1`,
     [account, account]
   );
-  if (!rows.length || !(await bcrypt.compare(password, rows[0].wei_password_hash))) {
+  if (!rows.length || !(await weiBcrypt.compare(password, rows[0].wei_password_hash))) {
     return weiFail(res, '用户名或密码错误', 401, 401);
   }
   if (requiredRole && rows[0].wei_role !== requiredRole) {
