@@ -1,0 +1,21 @@
+{
+  "name": "wei-mediguardian-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "姓名：魏士博 | 学号：24002060412 | 时间：2026-12-10 | 大模型：Codex",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node database/init.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.5"
+  }
+}
+
