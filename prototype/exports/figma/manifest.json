@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-12-10T08:21:23.541Z",
+  "screens": [
+    {
+      "file": "00-cover.png",
+      "screen": "cover",
+      "query": "cover",
+      "width": 1440,
+      "height": 1286
+    },
+    {
+      "file": "01-flow.png",
+      "screen": "flow",
+      "query": "flow",
+      "width": 1440,
+      "height": 1190
+    },
+    {
+      "file": "02-design-system.png",
+      "screen": "design-system",
+      "query": "design-system",
+      "width": 1440,
+      "height": 1316
+    },
+    {
+      "file": "03-home.png",
+      "screen": "home",
+      "query": "home",
+      "width": 1440,
+      "height": 2296
+    },
+    {
+      "file": "04-cases.png",
+      "screen": "cases",
+      "query": "cases",
+      "width": 1440,
+      "height": 1190
+    },
+    {
+      "file": "05-case-detail.png",
+      "screen": "case-detail",
+      "query": "case-detail&id=p-001",
+      "width": 1440,
+      "height": 1190
+    },
+    {
+      "file": "06-consult.png",
+      "screen": "consult",
+      "query": "consult&id=p-001",
+      "width": 1440,
+      "height": 1197
+    },
+    {
+      "file": "07-evidence.png",
+      "screen": "evidence",
+      "query": "evidence",
+      "width": 1440,
+      "height": 1190
+    },
+    {
+      "file": "08-evidence-detail.png",
+      "screen": "evidence-detail",
+      "query": "evidence-detail&id=ev-001",
+      "width": 1440,
+      "height": 1272
+    },
+    {
+      "file": "09-audit.png",
+      "screen": "audit",
+      "query": "audit",
+      "width": 1440,
+      "height": 1190
+    },
+    {
+      "file": "10-audit-detail.png",
+      "screen": "audit-detail",
+      "query": "audit-detail&runId=wei_run_001",
+      "width": 1440,
+      "height": 1190
+    },
+    {
+      "file": "11-login.png",
+      "screen": "login",
+      "query": "login",
+      "width": 1440,
+      "height": 1001
+    },
+    {
+      "file": "12-register.png",
+      "screen": "register",
+      "query": "register",
+      "width": 1440,
+      "height": 1001
+    },
+    {
+      "file": "13-profile.png",
+      "screen": "profile",
+      "query": "profile",
+      "width": 1440,
+      "height": 1310
+    },
+    {
+      "file": "14-admin-login.png",
+      "screen": "admin-login",
+      "query": "admin-login",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "15-admin-register.png",
+      "screen": "admin-register",
+      "query": "admin-register",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "16-admin-dashboard.png",
+      "screen": "admin-dashboard",
+      "query": "admin-dashboard",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "17-admin-cases.png",
+      "screen": "admin-cases",
+      "query": "admin-cases",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "18-admin-drugs.png",
+      "screen": "admin-drugs",
+      "query": "admin-drugs",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "19-admin-evidence.png",
+      "screen": "admin-evidence",
+      "query": "admin-evidence",
+      "width": 1440,
+      "height": 1000
+    }
+  ]
+}
