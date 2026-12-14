@@ -23,19 +23,26 @@ document.addEventListener('DOMContentLoaded', () => {
         location.href = 'admin-login.html';
       } catch (err) {
         Wei.error(error, err.message);
+        Wei.refreshCaptcha(form);
       }
       return;
     }
     try {
       const data = await Wei.api('/auth/admin/login', {
         method: 'POST',
-        body: { account: body.account, password: body.password }
+        body: {
+          account: body.account,
+          password: body.password,
+          captchaId: body.captchaId,
+          captchaCode: body.captchaCode
+        }
       });
-      Wei.setAuth(data.token, data.user);
+      Wei.setAuth(data.token, data.user, true);
       Wei.toast('管理员登录成功');
       location.href = 'admin-dashboard.html';
     } catch (err) {
       Wei.error(error, err.message);
+      Wei.refreshCaptcha(form);
     }
   });
 });

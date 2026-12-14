@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const data = await Wei.api('/ai/consult', { method: 'POST', body: { patientId, question } });
       loading.remove();
-      log.insertAdjacentHTML('beforeend', `<div class="wei-message wei-ai">${Wei.escape(data.answer).replaceAll('\n', '<br>')}<div class="wei-row wei-mt-12">${Wei.riskBadge(data.safetyLevel, data.safetyLevel === 'block' ? '优先转诊' : data.safetyLevel === 'notice' ? '需关注' : '低风险')}<a class="wei-text-btn" href="audit-detail.html?runId=${encodeURIComponent(data.runId)}">查看轨迹</a></div></div>`);
+      log.insertAdjacentHTML('beforeend', `<div class="wei-message wei-ai">${Wei.escape(data.answer).replaceAll('\n', '<br>')}<div class="wei-row wei-mt-12">${Wei.riskBadge(data.safetyLevel, data.safetyLevel === 'block' ? '优先转诊' : data.safetyLevel === 'notice' ? '需关注' : '低风险', true)}<a class="wei-text-btn" href="audit-detail.html?runId=${encodeURIComponent(data.runId)}">查看轨迹</a></div></div>`);
       document.querySelector('#wei-consult-mode').textContent = data.mode === 'llm' ? 'LLM 已调用' : '规则引擎';
       log.scrollTop = log.scrollHeight;
     } catch (error) {

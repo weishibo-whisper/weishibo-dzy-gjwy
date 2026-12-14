@@ -1,0 +1,321 @@
+{
+  "info": {
+    "_postman_id": "b6c54d77-52f9-47c9-a5a1-mediaguardian",
+    "name": "守药人 API 测试",
+    "description": "覆盖健康检查、列表、详情、搜索、鉴权、后台统计和 AI 咨询。所有响应均应包含 code、msg、data。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 健康检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('统一响应格式', () => { const b = pm.response.json(); pm.expect(b).to.have.property('code'); pm.expect(b).to.have.property('msg'); pm.expect(b).to.have.property('data'); pm.expect(b.code).to.eql(0); });",
+              "pm.test('数据库已连接', () => { const b = pm.response.json(); pm.expect(b.data.database.wei_version).to.eql('8.0.30'); pm.expect(b.data.database.wei_database).to.eql('wei_mediguardian'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 患者列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/patients?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('患者列表完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.eql(8); pm.expect(b.data.list).to.be.an('array'); pm.expect(b.data.list.length).to.be.greaterThan(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 患者搜索",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/patients?kw={{patientKeyword}}&page=1&size=8",
+          "host": ["{{baseUrl}}"],
+          "path": ["patients"],
+          "query": [
+            { "key": "kw", "value": "{{patientKeyword}}" },
+            { "key": "page", "value": "1" },
+            { "key": "size", "value": "8" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('搜索返回唯一患者', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.eql(1); pm.expect(b.data.list[0].name).to.eql('王秀兰'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 患者详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/patients/p-001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('详情内容完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.patient.id).to.eql('p-001'); pm.expect(b.data.meds.length).to.eql(7); pm.expect(b.data.interactions.length).to.eql(3); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 证据列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/evidence?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('证据列表可读取', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.be.at.least(8); pm.expect(b.data.list).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 证据搜索",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/evidence?kw={{evidenceKeyword}}&page=1&size=8",
+          "host": ["{{baseUrl}}"],
+          "path": ["evidence"],
+          "query": [
+            { "key": "kw", "value": "{{evidenceKeyword}}" },
+            { "key": "page", "value": "1" },
+            { "key": "size", "value": "8" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('证据搜索返回 2 条', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.eql(2); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 证据详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/evidence/ev-001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('证据详情完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.id).to.eql('ev-001'); pm.expect(b.data.content.length).to.be.greaterThan(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 审计列表并保存 runId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/audit?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('审计列表非空', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.list.length).to.be.greaterThan(0); pm.environment.set('auditRunId', b.data.list[0].runId); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 审计详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/audit/{{auditRunId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('轨迹详情完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.runId).to.eql(pm.environment.get('auditRunId')); pm.expect(b.data.trace).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 用户登录",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"wei_lin\",\n  \"password\": \"Camp@2026\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('用户登录成功', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.token).to.be.a('string'); pm.expect(b.data.user.role).to.eql('user'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 管理员登录并保存 Token",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"{{adminAccount}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/admin/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('管理员登录成功', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.user.role).to.eql('admin'); pm.environment.set('adminToken', b.data.token); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 后台统计-未登录 401",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/admin/stats"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('401 响应格式统一', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(401); pm.expect(b).to.have.property('msg'); pm.expect(b).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 后台统计-管理员 Token",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/stats"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('统计接口返回真实数据', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.patients).to.eql(8); pm.expect(b.data.drugs).to.eql(15); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 AI 红旗症状咨询",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"p-001\",\n  \"question\": \"最近牙龈出血、大便发黑，是不是止痛药引起的？\"\n}"
+        },
+        "url": "{{baseUrl}}/ai/consult"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('红旗症状触发安全守门', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.safetyLevel).to.eql('block'); pm.expect(b.data).to.have.property('runId'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

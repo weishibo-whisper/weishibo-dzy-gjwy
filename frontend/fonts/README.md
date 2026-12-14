@@ -3,12 +3,15 @@
 时间：2026-12-10 | 大模型：Codex
 -->
 
-# 本地图标与字体说明
+# 本地 iconfont 说明
 
-本项目不依赖在线字体或在线图标。自定义图标使用本地
-`frontend/images/wei-icons.svg` SVG Sprite，并在导航、状态提示、按钮和
-数据卡片等超过 3 处使用。
+项目使用 iconfont.cn 官网项目：
 
-如需改用 iconfont，应把字体文件放在本目录，并使用本地 CSS 通过
-`@font-face` 引入，不得使用 CDN。
+- 项目名称：`24002060412-魏士博-守药人-gjwy-dzy`
+- 项目 ID：`5260515`
+- `iconfont.woff2`、`iconfont.woff`、`iconfont.ttf`：官网下载后放入本地的字体文件。
+- `iconfont.json`：官网导出的项目图标映射，用于核对图标名称和 Unicode。
+
+CSS 在 `frontend/css/wei_main.css` 中通过 `@font-face` 引入字体，并使用
+`wei-iconfont-*` 类映射导航、风险提示、按钮、表格操作和状态反馈。
 

@@ -107,7 +107,15 @@ async function weiLoadEntity(content = document.querySelector('#wei-admin-page-c
       weiLoadEntity(content);
     };
     document.querySelector('#wei-entity-search-btn').addEventListener('click', weiDoSearch);
-    document.querySelector('#wei-entity-search').addEventListener('keydown', event => {
+    const searchInput = document.querySelector('#wei-entity-search');
+    let searchTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        if (searchInput.value.trim() !== weiEntityState.kw) weiDoSearch();
+      }, 350);
+    });
+    searchInput.addEventListener('keydown', event => {
       if (event.key === 'Enter') weiDoSearch();
     });
     document.querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', () => {
@@ -131,16 +139,28 @@ function weiRenderCell(key, value) {
 
 function weiOpenForm(row) {
   const config = weiEntityConfig[weiEntityState.entity];
-  let mask = document.querySelector('#entity-modal');
+  let mask = document.querySelector('#wei-entity-modal');
   if (!mask) {
     mask = document.createElement('div');
-    mask.id = 'entity-modal';
+    mask.id = 'wei-entity-modal';
     mask.className = 'wei-modal-mask';
     document.body.append(mask);
   }
+  weiModalReturnFocus = document.activeElement;
   mask.innerHTML = `<form class="wei-modal wei-admin-modal-form"><div class="wei-modal-head"><div class="wei-h3">${row ? '编辑' : '新增'}${config.label}</div><button class="wei-text-btn" type="button" data-close>关闭</button></div><div class="wei-modal-body"><div class="wei-form-grid">${config.fields.map(field => weiRenderField(field, row)).join('')}</div></div><div class="wei-modal-foot"><button class="wei-btn wei-btn-ghost" type="button" data-close>取消</button><button class="wei-btn wei-btn-primary" type="submit">保存</button></div></form>`;
+  mask.setAttribute('role', 'dialog');
+  mask.setAttribute('aria-modal', 'true');
+  mask.setAttribute('aria-label', `${row ? '编辑' : '新增'}${config.label}`);
   mask.classList.add('wei-open');
-  mask.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => mask.classList.remove('wei-open')));
+  document.body.classList.add('wei-modal-open');
+  mask.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => weiCloseForm(mask)));
+  mask.onclick = event => {
+    if (event.target === mask) weiCloseForm(mask);
+  };
+  mask.onkeydown = event => {
+    if (event.key === 'Escape') weiCloseForm(mask);
+  };
+  requestAnimationFrame(() => mask.querySelector('input, select, textarea')?.focus());
   mask.querySelector('form').addEventListener('submit', async event => {
     event.preventDefault();
     const body = Object.fromEntries(new FormData(event.currentTarget));
@@ -152,12 +172,21 @@ function weiOpenForm(row) {
         await Wei.api(`/admin/${weiEntityState.entity}`, { method: 'POST', body });
         Wei.toast('新增成功');
       }
-      mask.classList.remove('wei-open');
+      weiCloseForm(mask);
       weiLoadEntity();
     } catch (error) {
       Wei.toast(error.message, 'error');
     }
   });
+}
+
+let weiModalReturnFocus = null;
+
+function weiCloseForm(mask) {
+  mask.classList.remove('wei-open');
+  document.body.classList.remove('wei-modal-open');
+  if (weiModalReturnFocus?.isConnected) weiModalReturnFocus.focus();
+  weiModalReturnFocus = null;
 }
 
 function weiRenderField([key, label, type, required, options, extra = ''], row) {

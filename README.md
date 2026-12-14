@@ -8,6 +8,14 @@
 《高级网页设计I》三级项目。项目面向基层医疗与家庭用药安全，提供患者随访、
 药物相互作用核查、循证依据、AI 问药、安全审计及后台内容管理。
 
+## 发布地址
+
+GitHub 公开仓库：
+
+```text
+https://github.com/weishibo-whisper/weishibo-dzy-gjwy
+```
+
 ## 技术架构
 
 - 前端：原生 HTML、CSS、JavaScript（ES6+）
@@ -15,6 +23,7 @@
 - 数据库：MySQL 8
 - 端口：`9412`
 - 静态资源：由 Express 的 `express.static` 托管 `frontend/`
+- 图标：iconfont.cn 项目 `5260515` 下载到 `frontend/fonts/` 的本地 iconfont
 - 登录鉴权：bcrypt 密码哈希 + JWT
 - AI 能力：OpenAI 兼容 Chat Completions 接口；未配置密钥时自动降级为规则引擎
 

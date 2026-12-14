@@ -1,0 +1,817 @@
+{
+  "info": {
+    "_postman_id": "f02d95a1-36df-4d5b-9649-complete-mediguardian",
+    "name": "守药人 API 完整测试",
+    "description": "覆盖全部公开接口、登录鉴权、个人资料、AI 咨询、后台统计、三类实体列表/详情及临时药物 CRUD。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 健康检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('统一响应格式', () => { const b = pm.response.json(); pm.expect(b).to.have.property('code'); pm.expect(b).to.have.property('msg'); pm.expect(b).to.have.property('data'); pm.expect(b.code).to.eql(0); });",
+              "pm.test('数据库已连接', () => { const b = pm.response.json(); pm.expect(b.data.database.wei_version).to.eql('8.0.30'); pm.expect(b.data.database.wei_database).to.eql('wei_mediguardian'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 患者列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/patients?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('患者列表完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.eql(8); pm.expect(b.data.list).to.be.an('array'); pm.expect(b.data.list.length).to.be.greaterThan(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 患者搜索",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/patients?kw={{patientKeyword}}&page=1&size=8",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "patients"
+          ],
+          "query": [
+            {
+              "key": "kw",
+              "value": "{{patientKeyword}}"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "size",
+              "value": "8"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('搜索返回唯一患者', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.eql(1); pm.expect(b.data.list[0].name).to.eql('王秀兰'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 患者详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/patients/p-001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('详情内容完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.patient.id).to.eql('p-001'); pm.expect(b.data.meds.length).to.eql(7); pm.expect(b.data.interactions.length).to.eql(3); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 证据列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/evidence?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('证据列表可读取', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.be.at.least(8); pm.expect(b.data.list).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 证据搜索",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/evidence?kw={{evidenceKeyword}}&page=1&size=8",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "evidence"
+          ],
+          "query": [
+            {
+              "key": "kw",
+              "value": "{{evidenceKeyword}}"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "size",
+              "value": "8"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('证据搜索返回 2 条', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.eql(2); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 证据详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/evidence/ev-001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('证据详情完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.id).to.eql('ev-001'); pm.expect(b.data.content.length).to.be.greaterThan(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 审计列表并保存 runId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/audit?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('审计列表非空', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.list.length).to.be.greaterThan(0); pm.environment.set('auditRunId', b.data.list[0].runId); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 审计详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/audit/{{auditRunId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('轨迹详情完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.runId).to.eql(pm.environment.get('auditRunId')); pm.expect(b.data.trace).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 用户登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"wei_lin\",\n  \"password\": \"Camp@2026\",\n  \"captchaId\": \"{{captchaId}}\",\n  \"captchaCode\": \"{{captchaCode}}\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.sendRequest({ url: pm.environment.get('baseUrl') + '/auth/captcha', method: 'GET' }, (error, response) => {",
+              "  pm.test('图形验证码获取成功', () => { pm.expect(error).to.be.null; pm.expect(response.code).to.eql(200); });",
+              "  const data = response.json().data;",
+              "  const svg = atob(data.image.split(',')[1]);",
+              "  const code = [...svg.matchAll(/<text[^>]*>([^<])<\\/text>/g)].map(item => item[1]).join('');",
+              "  pm.environment.set('captchaId', data.captchaId);",
+              "  pm.environment.set('captchaCode', code);",
+              "});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('用户登录成功', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.token).to.be.a('string'); pm.expect(b.data.user.role).to.eql('user'); pm.environment.set('userToken', b.data.token); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 管理员登录并保存 Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"wei_admin\",\n  \"password\": \"Camp@2026\",\n  \"captchaId\": \"{{captchaId}}\",\n  \"captchaCode\": \"{{captchaCode}}\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/admin/login"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.sendRequest({ url: pm.environment.get('baseUrl') + '/auth/captcha', method: 'GET' }, (error, response) => {",
+              "  pm.test('图形验证码获取成功', () => { pm.expect(error).to.be.null; pm.expect(response.code).to.eql(200); });",
+              "  const data = response.json().data;",
+              "  const svg = atob(data.image.split(',')[1]);",
+              "  const code = [...svg.matchAll(/<text[^>]*>([^<])<\\/text>/g)].map(item => item[1]).join('');",
+              "  pm.environment.set('captchaId', data.captchaId);",
+              "  pm.environment.set('captchaCode', code);",
+              "});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('管理员登录成功', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.user.role).to.eql('admin'); pm.environment.set('adminToken', b.data.token); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 后台统计-未登录 401",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/admin/stats"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+              "pm.test('401 响应格式统一', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(401); pm.expect(b).to.have.property('msg'); pm.expect(b).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 后台统计-管理员 Token",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/stats"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('统计接口返回真实数据', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.patients).to.eql(8); pm.expect(b.data.drugs).to.eql(15); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 AI 红旗症状咨询",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"p-001\",\n  \"question\": \"最近牙龈出血、大便发黑，是不是止痛药引起的？\"\n}"
+        },
+        "url": "{{baseUrl}}/ai/consult"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('红旗症状触发安全守门', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.safetyLevel).to.eql('block'); pm.expect(b.data).to.have.property('runId'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 公开统计",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/stats/public"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('公开统计返回真实数据', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.patients).to.eql(8); pm.expect(b.data.drugs).to.eql(15); pm.expect(b.data.evidence).to.be.at.least(8); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 后台患者列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/patients?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('患者管理列表可读取', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.eql(8); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 后台患者详情",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/patients/p-001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('患者管理详情完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.id).to.eql('p-001'); pm.expect(b.data.name).to.eql('王秀兰'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 后台药物列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/drugs?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('药物管理列表可读取', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.eql(15); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 后台药物详情",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/drugs/warfarin"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('药物管理详情完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.id).to.eql('warfarin'); pm.expect(b.data.name).to.eql('华法林'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 后台证据列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/evidence?page=1&size=8"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('证据管理列表可读取', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.total).to.be.at.least(8); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 后台证据详情",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/evidence/ev-001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('证据管理详情完整', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.id).to.eql('ev-001'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 后台新增临时药物",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{tempDrugId}}\",\n  \"name\": \"Postman 临时测试药物\",\n  \"className\": \"测试类别\",\n  \"usualDose\": \"仅用于接口测试\",\n  \"riskTags\": \"测试数据\"\n}"
+        },
+        "url": "{{baseUrl}}/admin/drugs"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.environment.set('tempDrugId', 'postman-test-' + Date.now());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+              "pm.test('临时药物新增成功', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.id).to.eql(pm.environment.get('tempDrugId')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 后台修改临时药物",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usualDose\": \"修改后的测试用法\"\n}"
+        },
+        "url": "{{baseUrl}}/admin/drugs/{{tempDrugId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('临时药物更新成功', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 后台删除临时药物",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/drugs/{{tempDrugId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('临时药物删除成功', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 获取个人资料",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('个人资料可读取', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.username).to.eql('wei_lin'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 修改个人资料",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"林晓\",\n  \"email\": \"wei_lin@example.com\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('个人资料更新成功', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(0); pm.expect(b.data.fullName).to.eql('林晓'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 用户注册-重复账号校验",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"重复账号测试\",\n  \"username\": \"wei_lin\",\n  \"email\": \"wei_lin@example.com\",\n  \"password\": \"Camp2026\",\n  \"captchaId\": \"{{captchaId}}\",\n  \"captchaCode\": \"{{captchaCode}}\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.sendRequest({ url: pm.environment.get('baseUrl') + '/auth/captcha', method: 'GET' }, (error, response) => {",
+              "  pm.test('图形验证码获取成功', () => { pm.expect(error).to.be.null; pm.expect(response.code).to.eql(200); });",
+              "  const data = response.json().data;",
+              "  const svg = atob(data.image.split(',')[1]);",
+              "  const code = [...svg.matchAll(/<text[^>]*>([^<])<\\/text>/g)].map(item => item[1]).join('');",
+              "  pm.environment.set('captchaId', data.captchaId);",
+              "  pm.environment.set('captchaCode', code);",
+              "});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+              "pm.test('重复账号响应统一', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(409); pm.expect(b).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 管理员注册-错误注册码校验",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"管理员路由测试\",\n  \"username\": \"postman_admin_route\",\n  \"email\": \"postman_admin_route@example.com\",\n  \"password\": \"Camp2026\",\n  \"adminCode\": \"wrong-code\",\n  \"captchaId\": \"{{captchaId}}\",\n  \"captchaCode\": \"{{captchaCode}}\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/admin/register"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.sendRequest({ url: pm.environment.get('baseUrl') + '/auth/captcha', method: 'GET' }, (error, response) => {",
+              "  pm.test('图形验证码获取成功', () => { pm.expect(error).to.be.null; pm.expect(response.code).to.eql(200); });",
+              "  const data = response.json().data;",
+              "  const svg = atob(data.image.split(',')[1]);",
+              "  const code = [...svg.matchAll(/<text[^>]*>([^<])<\\/text>/g)].map(item => item[1]).join('');",
+              "  pm.environment.set('captchaId', data.captchaId);",
+              "  pm.environment.set('captchaCode', code);",
+              "});"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+              "pm.test('错误注册码响应统一', () => { const b = pm.response.json(); pm.expect(b.code).to.eql(403); pm.expect(b.msg).to.include('注册码'); pm.expect(b).to.have.property('data'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

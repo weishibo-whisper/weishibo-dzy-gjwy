@@ -24,7 +24,7 @@ async function loadDashboard(content) {
         ${[['患者总数', stats.patients, '数据库记录'], ['药物资料', stats.drugs, '基础药物库'], ['循证证据', stats.evidence, '可维护资料'], ['咨询运行', stats.runs, '审计记录']].map(([label, value, note]) => `<div class="wei-metric-card"><div class="wei-stat-label">${label}</div><div class="wei-metric-value">${value}</div><div class="wei-tiny wei-muted wei-mt-4">${note}</div></div>`).join('')}
       </div>
       <div class="wei-chart-grid">
-        <div class="wei-panel"><div class="wei-panel-head"><div><div class="wei-h3">近 7 天咨询次数</div><div class="wei-tiny wei-muted wei-mt-4">来自 wei_audit_runs</div></div><span class="wei-tag">GET /api/admin/stats</span></div><div class="wei-chart" style="padding:16px"><canvas id="wei-trend-canvas" class="wei-risk-canvas"></canvas></div></div>
+        <div class="wei-panel"><div class="wei-panel-head"><div><div class="wei-h3">近 7 天咨询次数</div><div class="wei-tiny wei-muted wei-mt-4">来自 wei_audit_runs</div></div><span class="wei-tag">GET /api/admin/stats</span></div><div class="wei-chart" style="padding:16px"><canvas id="wei-trend-canvas" class="wei-risk-canvas" role="img" aria-label="近 7 天每日咨询次数折线图"></canvas></div></div>
         <div class="wei-panel"><div class="wei-panel-head"><div class="wei-h3">患者风险分布</div><span class="wei-tag">实时</span></div><div class="wei-donut-wrap"><div id="wei-risk-donut" class="wei-donut"></div><div id="wei-risk-legend" class="wei-legend"></div></div></div>
       </div>
       <div class="wei-panel"><div class="wei-panel-head"><div class="wei-h3">快捷管理</div></div><div class="wei-panel-body"><div class="wei-card-grid">${[['患者档案','admin-cases.html','users'],['药物资料','admin-drugs.html','pill'],['循证证据','admin-evidence.html','book']].map(([title, href, icon]) => `<a class="wei-card wei-card-pad wei-card-hover" href="${href}"><span class="wei-icon-box">${Wei.icon(icon)}</span><h3 class="wei-h3 wei-mt-16">${title}</h3><p class="wei-small wei-muted wei-mt-8">进入${title}列表，支持搜索、分页和 CRUD。</p></a>`).join('')}</div></div></div>`;
@@ -44,18 +44,24 @@ function weiDrawTrend(canvas, rows) {
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, width, height);
-  const pad = 34;
+  const values = rows.length ? rows.map(item => Number(item.count)) : [0];
+  const max = Math.max(1, ...values);
+  const pad = 46;
   ctx.strokeStyle = '#e2ded6';
   ctx.lineWidth = 1;
+  ctx.font = '10px Consolas';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
   for (let i = 0; i < 5; i++) {
     const y = pad + (height - pad * 2) * i / 4;
+    const value = Math.round(max * (4 - i) / 4);
     ctx.beginPath();
     ctx.moveTo(pad, y);
     ctx.lineTo(width - 16, y);
     ctx.stroke();
+    ctx.fillStyle = '#68706d';
+    ctx.fillText(String(value), pad - 8, y);
   }
-  const values = rows.length ? rows.map(item => Number(item.count)) : [0];
-  const max = Math.max(1, ...values);
   const points = values.map((value, index) => ({
     x: pad + (width - pad - 24) * index / Math.max(1, values.length - 1),
     y: height - pad - (height - pad * 2) * value / max
@@ -74,7 +80,12 @@ function weiDrawTrend(canvas, rows) {
     ctx.fillStyle = '#68706d';
     ctx.font = '9px Consolas';
     ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
     ctx.fillText(String(rows[index]?.day || '').slice(5), point.x, height - 10);
+    ctx.fillStyle = '#28332f';
+    ctx.font = '10px Consolas';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(String(values[index]), point.x, Math.max(12, point.y - 9));
   });
 }
 
@@ -86,7 +97,7 @@ function weiDrawDonut(rows) {
   const notice = (count.block + count.notice) / total * 100;
   const donut = document.querySelector('#wei-risk-donut');
   donut.style.background = `conic-gradient(var(--danger) 0 ${block}%, var(--warn) ${block}% ${notice}%, var(--green) ${notice}% 100%)`;
-  donut.innerHTML = `<span class="wei-donut-center"><strong>${total}</strong><small>次运行</small></span>`;
+  donut.innerHTML = `<span class="wei-donut-center"><strong>${total}</strong><small>位患者</small></span>`;
   document.querySelector('#wei-risk-legend').innerHTML = [['高风险', count.block, 'var(--danger)'], ['需关注', count.notice, 'var(--warn)'], ['低风险', count.ok, 'var(--green)']].map(([label, value, color]) => `<div class="wei-legend-item"><span class="wei-legend-name"><span class="wei-legend-dot" style="background:${color}"></span>${label}</span><strong class="wei-mono">${value}</strong></div>`).join('');
 }
 

@@ -25,6 +25,7 @@ function weiBuildRuleAnswer(patient, question, meds, interactions) {
 }
 
 async function weiConsult(req, res) {
+  const weiStartedAt = Date.now();
   const { patientId = 'p-001', question = '' } = req.body;
   if (!question.trim()) return weiFail(res, '请输入用药问题');
   const [patients] = await weiPool.query(
@@ -48,10 +49,12 @@ async function weiConsult(req, res) {
   const redFlag = weiRedFlags.find(rule => rule.keywords.some(word => question.includes(word)));
   let answer = weiBuildRuleAnswer(patients[0], question, meds, interactions);
   let mode = 'mock';
+  let model = '规则引擎';
   if (process.env.LLM_API_KEY && process.env.LLM_BASE_URL && process.env.LLM_MODEL) {
     try {
       const response = await fetch(`${process.env.LLM_BASE_URL.replace(/\/$/, '')}/chat/completions`, {
         method: 'POST',
+        signal: AbortSignal.timeout(15000),
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${process.env.LLM_API_KEY}`
@@ -73,18 +76,43 @@ async function weiConsult(req, res) {
       });
       if (response.ok) {
         const data = await response.json();
-        answer = data.choices?.[0]?.message?.content || answer;
-        mode = 'llm';
+        const content = String(data.choices?.[0]?.message?.content || '').trim();
+        if (content) {
+          answer = content;
+          mode = 'llm';
+          model = process.env.LLM_MODEL;
+        }
       }
     } catch {
       mode = 'mock';
+      model = '规则引擎';
     }
   }
   const runId = `wei_run_${Date.now()}`;
-  const safetyLevel = redFlag ? 'block' : answer.includes('高') ? 'notice' : 'ok';
+  const highInteractionCount = interactions.filter(
+    item => item.wei_severity === 'high'
+  ).length;
+  const safetyLevel = redFlag
+    ? 'block'
+    : highInteractionCount
+      ? 'notice'
+      : 'ok';
+  const durationMs = Math.max(1, Date.now() - weiStartedAt);
+  const confidence = redFlag
+    ? mode === 'llm' ? 0.98 : 0.95
+    : mode === 'llm' ? 0.91 : 0.84;
   const trace = [
-    { title: '载入患者档案', status: 'done' },
-    { title: '核查药物相互作用', status: 'done', detail: `${interactions.length} 组` },
+    { title: '载入患者档案', status: 'done', detail: patients[0].wei_name },
+    {
+      title: '核查药物相互作用',
+      status: 'done',
+      detail: `${interactions.length} 组，高风险 ${highInteractionCount} 组`
+    },
+    {
+      title: mode === 'llm' ? '调用大模型' : '规则引擎降级',
+      status: 'done',
+      detail: model
+    },
     { title: '安全守门', status: 'done', detail: safetyLevel }
   ];
   await weiPool.query(
@@ -92,7 +120,7 @@ async function weiConsult(req, res) {
      (wei_run_id, wei_patient_id, wei_question, wei_mode, wei_tool_count,
       wei_safety_level, wei_confidence, wei_duration_ms, wei_trace_json)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [runId, patientId, question, mode, 3, safetyLevel, redFlag ? 0.93 : 0.88, 480, JSON.stringify(trace)]
+    [runId, patientId, question, mode, trace.length, safetyLevel, confidence, durationMs, JSON.stringify(trace)]
   );
   await weiPool.query(
     `INSERT INTO wei_consultations
@@ -103,7 +131,9 @@ async function weiConsult(req, res) {
   return weiOk(res, {
     runId,
     mode,
+    model,
     safetyLevel,
+    durationMs,
     answer,
     interactions,
     trace

@@ -17,8 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
     weiCaseTimer = setTimeout(() => {
       weiCaseState.kw = weiCaseSearch.value.trim();
       weiCaseState.page = 1;
+      if (weiCaseState.kw) weiSaveSearchHistory(weiCaseState.kw);
       loadCases();
-    }, 280);
+    }, 420);
   });
   weiCaseSearch.addEventListener('keydown', event => {
     if (event.key === 'Enter') {
@@ -50,8 +51,8 @@ async function loadCases() {
     if (!data.list.length) {
       holder.innerHTML = '<div class="wei-empty-block">没有找到符合条件的患者。</div>';
     } else {
-      holder.innerHTML = data.list.map(item => `
-        <a class="wei-case-row" href="case-detail.html?id=${encodeURIComponent(item.id)}">
+      holder.innerHTML = data.list.map((item, index) => `
+        <a class="wei-case-row wei-list-item-enter" style="--wei-enter-delay:${index * 35}ms" href="case-detail.html?id=${encodeURIComponent(item.id)}">
           <span class="wei-avatar">${Wei.escape(item.name.slice(0, 1))}</span>
           <div><div class="wei-patient-name">${Wei.escape(item.name)}</div><div class="wei-patient-meta">${item.sex} · ${item.age} 岁</div></div>
           <div class="wei-conditions">${Wei.escape(item.conditions)}</div>
@@ -87,7 +88,13 @@ function weiRenderCaseSummary(data) {
 
 function weiRenderCasePagination(data) {
   const totalPages = Math.max(1, Math.ceil(data.total / data.size));
-  document.querySelector('#wei-case-pagination').innerHTML = `
+  const holder = document.querySelector('#wei-case-pagination');
+  holder.hidden = totalPages <= 1;
+  if (totalPages <= 1) {
+    holder.innerHTML = '';
+    return;
+  }
+  holder.innerHTML = `
     <span class="wei-tiny wei-muted" style="margin-right:auto">第 ${data.page} 页，共 ${totalPages} 页</span>
     ${Array.from({ length: totalPages }, (_, i) => `<button class="wei-page-btn ${i + 1 === data.page ? 'wei-active' : ''}" data-page="${i + 1}">${i + 1}</button>`).join('')}`;
   document.querySelectorAll('#wei-case-pagination [data-page]').forEach(button => {
@@ -115,7 +122,11 @@ function weiRenderSearchHistory() {
     return;
   }
   weiHistory.hidden = false;
-  weiHistory.innerHTML = `<span class="wei-tiny wei-muted">最近搜索</span>${history.map(item => `<button type="button" data-history="${Wei.escape(item)}">${Wei.escape(item)}</button>`).join('')}`;
+  weiHistory.innerHTML = `<span class="wei-tiny wei-muted">最近搜索</span>${history.map(item => `<button type="button" data-history="${Wei.escape(item)}">${Wei.escape(item)}</button>`).join('')}<button type="button" data-clear-history>清空</button>`;
+  weiHistory.querySelector('[data-clear-history]').addEventListener('click', () => {
+    localStorage.removeItem('wei_search_history');
+    weiRenderSearchHistory();
+  });
   weiHistory.querySelectorAll('[data-history]').forEach(button => {
     button.addEventListener('click', () => {
       weiCaseSearch.value = button.dataset.history;

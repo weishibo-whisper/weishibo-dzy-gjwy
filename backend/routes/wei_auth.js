@@ -9,6 +9,7 @@ const { weiAuth } = require('../middleware/wei_auth');
 const weiController = require('../controllers/wei_auth');
 
 const weiRouter = weiExpress.Router();
+weiRouter.get('/captcha', weiAsync(weiController.weiCaptcha));
 weiRouter.post('/register', weiAsync((req, res) => weiController.weiRegister(req, res, 'user')));
 weiRouter.post('/login', weiAsync((req, res) => weiController.weiLogin(req, res)));
 weiRouter.post('/admin/register', weiAsync((req, res) => weiController.weiRegister(req, res, 'admin')));

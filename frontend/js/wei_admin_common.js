@@ -52,6 +52,8 @@ const weiAdmin = (() => {
     const totalPages = Math.max(1, Math.ceil(data.total / data.size));
     const holder = document.createElement('div');
     holder.className = 'wei-pagination';
+    holder.hidden = totalPages <= 1;
+    if (totalPages <= 1) return holder;
     holder.innerHTML = `<span class="wei-tiny wei-muted" style="margin-right:auto">共 ${data.total} 条，第 ${data.page}/${totalPages} 页</span>${Array.from({ length: totalPages }, (_, i) => `<button class="wei-page-btn ${i + 1 === data.page ? 'wei-active' : ''}" data-page="${i + 1}">${i + 1}</button>`).join('')}`;
     holder.querySelectorAll('[data-page]').forEach(button => {
       button.addEventListener('click', () => onPage(Number(button.dataset.page)));

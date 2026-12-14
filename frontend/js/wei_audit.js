@@ -38,7 +38,13 @@ async function loadAudit() {
 
 function weiRenderAuditPagination(data) {
   const totalPages = Math.max(1, Math.ceil(data.total / data.size));
-  document.querySelector('#wei-audit-pagination').innerHTML = `<span class="wei-tiny wei-muted" style="margin-right:auto">第 ${data.page} 页，共 ${totalPages} 页</span>${Array.from({ length: totalPages }, (_, i) => `<button class="wei-page-btn ${i + 1 === data.page ? 'wei-active' : ''}" data-page="${i + 1}">${i + 1}</button>`).join('')}`;
+  const holder = document.querySelector('#wei-audit-pagination');
+  holder.hidden = totalPages <= 1;
+  if (totalPages <= 1) {
+    holder.innerHTML = '';
+    return;
+  }
+  holder.innerHTML = `<span class="wei-tiny wei-muted" style="margin-right:auto">第 ${data.page} 页，共 ${totalPages} 页</span>${Array.from({ length: totalPages }, (_, i) => `<button class="wei-page-btn ${i + 1 === data.page ? 'wei-active' : ''}" data-page="${i + 1}">${i + 1}</button>`).join('')}`;
   document.querySelectorAll('#wei-audit-pagination [data-page]').forEach(button => {
     button.addEventListener('click', () => {
       weiAuditState.page = Number(button.dataset.page);

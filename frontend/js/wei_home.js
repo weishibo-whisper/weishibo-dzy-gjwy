@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const first = patientData.list[0];
     if (first) {
-      document.querySelector('[data-home-risk]').innerHTML = Wei.riskBadge(first.riskLevel, first.riskText);
+      document.querySelector('[data-home-risk]').innerHTML = Wei.riskBadge(first.riskLevel, first.riskText, true);
       document.querySelector('[data-home-avatar]').textContent = first.name.slice(0, 1);
       document.querySelector('[data-home-name]').textContent = `${first.name} · ${first.age} 岁`;
       document.querySelector('[data-home-meta]').textContent = `${first.medCount} 种在用药 · eGFR ${first.egfr}`;
@@ -30,12 +30,35 @@ document.addEventListener('DOMContentLoaded', async () => {
       document.querySelector('[data-home-evidence]').textContent = evidenceData.list[0].title;
     }
 
-    weiDrawRisk(weiRiskCanvas, stats.riskDistribution);
+    weiObserveRisk(weiRiskCanvas, stats.riskDistribution);
     weiInitCarousel();
   } catch (error) {
     Wei.toast(error.message, 'error');
   }
 });
+
+let weiRiskDrawn = false;
+
+function weiObserveRisk(canvas, distribution) {
+  if (!canvas) return;
+  const draw = () => {
+    if (weiRiskDrawn) return;
+    weiRiskDrawn = true;
+    weiDrawRisk(canvas, distribution);
+  };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    draw();
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      draw();
+      observer.disconnect();
+    }
+  }, { threshold: 0.3 });
+  observer.observe(canvas);
+}
 
 function weiDrawRisk(canvas, distribution) {
   if (!canvas) return;
@@ -63,9 +86,12 @@ function weiDrawRisk(canvas, distribution) {
   const centerY = height / 2;
   const radius = Math.min(84, height * 0.32);
   let angle = -Math.PI / 2;
-  let progress = 0;
+  const duration = 800;
+  const startedAt = performance.now();
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function frame() {
+  function frame(now) {
+    const progress = reduceMotion ? 1 : Math.min(1, (now - startedAt) / duration);
     ctx.clearRect(0, 0, width, height);
     angle = -Math.PI / 2;
     data.forEach(item => {
@@ -99,16 +125,18 @@ function weiDrawRisk(canvas, distribution) {
     });
 
     if (progress < 1) {
-      progress = Math.min(1, progress + 0.045);
       requestAnimationFrame(frame);
     }
   }
-  frame();
+  requestAnimationFrame(frame);
 }
 
 function weiInitCarousel() {
   const track = document.querySelector('#wei-home-carousel');
   const dots = document.querySelector('#wei-home-dots');
+  const prevButton = document.querySelector('#wei-carousel-prev');
+  const nextButton = document.querySelector('#wei-carousel-next');
+  const status = document.querySelector('#wei-carousel-status');
   if (!track || !dots) return;
   const slides = [...track.children];
   let index = 0;
@@ -127,19 +155,33 @@ function weiInitCarousel() {
     index = (next + slides.length) % slides.length;
     track.style.transform = `translateX(-${index * 100}%)`;
     dots.querySelectorAll('.wei-carousel-dot').forEach((dot, i) => dot.classList.toggle('wei-active', i === index));
+    status.textContent = `${index + 1} / ${slides.length} · 4.2s 自动切换`;
   }
 
   function play() {
     clearInterval(timer);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     timer = setInterval(() => go(index + 1), 4200);
   }
+  prevButton?.addEventListener('click', () => {
+    go(index - 1);
+    play();
+  });
+  nextButton?.addEventListener('click', () => {
+    go(index + 1);
+    play();
+  });
   track.addEventListener('mouseenter', () => clearInterval(timer));
   track.addEventListener('mouseleave', play);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInterval(timer);
+    else play();
+  });
   play();
 }
 
 const weiRiskCanvas = document.querySelector('#wei-risk-canvas');
 window.addEventListener('resize', () => {
-  if (weiRiskCanvas) Wei.api('/stats/public').then(stats => weiDrawRisk(weiRiskCanvas, stats.riskDistribution)).catch(() => {});
+  if (weiRiskCanvas && weiRiskDrawn) Wei.api('/stats/public').then(stats => weiDrawRisk(weiRiskCanvas, stats.riskDistribution)).catch(() => {});
 });
 

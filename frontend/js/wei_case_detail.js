@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       <section class="wei-patient-hero">
         <div class="wei-patient-card">
           <div class="wei-patient-head"><span class="wei-avatar wei-avatar-lg">${Wei.escape(p.name.slice(0, 1))}</span><div style="flex:1">
-            <div class="wei-row-between"><div><div class="wei-row"><h1 class="wei-page-title">${Wei.escape(p.name)}</h1>${Wei.riskBadge(p.riskLevel, p.riskText)}</div><div class="wei-small wei-muted wei-mt-4">${p.sex} · ${p.age} 岁 · ${Wei.escape(p.region)}</div></div><a class="wei-btn wei-btn-primary" href="consult.html?id=${encodeURIComponent(p.id)}">${Wei.icon('stethoscope')}进入智能诊台</a></div>
+            <div class="wei-row-between"><div><div class="wei-row"><h1 class="wei-page-title">${Wei.escape(p.name)}</h1>${Wei.riskBadge(p.riskLevel, p.riskText, true)}</div><div class="wei-small wei-muted wei-mt-4">${p.sex} · ${p.age} 岁 · ${Wei.escape(p.region)}</div></div><a class="wei-btn wei-btn-primary" href="consult.html?id=${encodeURIComponent(p.id)}">${Wei.icon('stethoscope')}进入智能诊台</a></div>
           </div></div>
           <div class="wei-callout ${p.riskLevel === 'block' ? '' : 'wei-amber'} wei-mt-20"><div class="wei-h4">主诉与近期问题</div><p class="wei-small wei-ink-soft wei-mt-4">${Wei.escape(p.chiefComplaint)}</p></div>
         </div>

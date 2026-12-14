@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const login = document.querySelector('#wei-login-form');
   const register = document.querySelector('#wei-register-form');
   if (login) {
+    login.remember.checked = Wei.isRemembered() || !Wei.getToken();
     login.addEventListener('submit', async event => {
       event.preventDefault();
       if (!login.checkValidity()) {
@@ -20,14 +21,17 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'POST',
           body: {
             account: login.account.value.trim(),
-            password: login.password.value
+            password: login.password.value,
+            captchaId: login.captchaId.value,
+            captchaCode: login.captchaCode.value
           }
         });
-        Wei.setAuth(data.token, data.user);
+        Wei.setAuth(data.token, data.user, login.remember.checked);
         Wei.toast('登录成功');
         location.href = 'profile.html';
       } catch (err) {
         Wei.error(error, err.message);
+        Wei.refreshCaptcha(login);
       }
     });
   }
@@ -53,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         location.href = 'login.html';
       } catch (err) {
         Wei.error(error, err.message);
+        Wei.refreshCaptcha(register);
       }
     });
   }

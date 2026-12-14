@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       event.preventDefault();
       try {
         const updated = await Wei.api('/auth/me', { method: 'PUT', body: { fullName: form.fullName.value.trim(), email: form.email.value.trim() } });
-        Wei.setAuth(Wei.getToken(), updated);
+        Wei.setAuth(Wei.getToken(), updated, Wei.isRemembered());
         Wei.toast('资料已更新');
       } catch (error) {
         Wei.toast(error.message, 'error');

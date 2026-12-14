@@ -3,8 +3,18 @@
 时间：2026-12-10 | 大模型：Codex
 */
 
+[hidden] {
+  display: none !important;
+}
+
 html.wei-bigtext {
   font-size: 18px;
+}
+
+.wei-btn[data-wei-action="bigtext"][aria-pressed="true"] {
+  border-color: rgba(12, 110, 101, 0.35);
+  background: rgba(12, 110, 101, 0.1);
+  color: var(--green);
 }
 
 .wei-site-header.wei-scrolled {
@@ -106,6 +116,11 @@ html.wei-bigtext {
 
 .wei-modal-mask.wei-open {
   display: grid;
+  animation: modal-mask-in 180ms ease-out both;
+}
+
+body.wei-modal-open {
+  overflow: hidden;
 }
 
 .wei-modal {
@@ -116,6 +131,10 @@ html.wei-bigtext {
   border-radius: 9px;
   background: var(--raised);
   box-shadow: 0 24px 70px rgba(24, 27, 26, 0.2);
+}
+
+.wei-modal-mask.wei-open .wei-modal {
+  animation: modal-panel-in 240ms var(--ease) both;
 }
 
 .wei-modal-head {
@@ -243,12 +262,19 @@ html.wei-bigtext {
   padding: 28px;
 }
 
+.wei-carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 9px 12px;
+}
+
 .wei-carousel-dots {
   display: flex;
   justify-content: center;
   gap: 6px;
-  border-top: 1px solid var(--line);
-  padding: 10px;
 }
 
 .wei-carousel-dot {
@@ -258,10 +284,37 @@ html.wei-bigtext {
   border-radius: 50%;
   background: var(--line-strong);
   cursor: pointer;
+  transition: width 220ms var(--ease), background-color 180ms var(--ease);
 }
 
 .wei-carousel-dot.wei-active {
+  width: 24px;
+  border-radius: 999px;
   background: var(--green);
+}
+
+.wei-carousel-arrow {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.wei-carousel-arrow:hover {
+  border-color: var(--line-strong);
+  color: var(--green);
+}
+
+.wei-carousel-status {
+  min-width: 112px;
+  color: var(--ink-mute);
+  font: 11px/1 Consolas, monospace;
+  text-align: center;
 }
 
 .wei-chat-message.wei-user {
@@ -287,6 +340,23 @@ html.wei-bigtext {
   cursor: pointer;
   padding: 4px 8px;
   font-size: 10px;
+}
+
+.wei-search-history [data-clear-history] {
+  margin-left: auto;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-mute);
+}
+
+@keyframes modal-mask-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-panel-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .wei-admin-modal-form label {

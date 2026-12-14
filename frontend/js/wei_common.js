@@ -6,9 +6,19 @@
 (function () {
   const weiApiBase = '/api';
   const weiState = {
-    token: localStorage.getItem('wei_token') || '',
-    user: weiReadJson('wei_user', null)
+    token: weiReadAuth('wei_token', ''),
+    user: weiReadAuth('wei_user', null)
   };
+
+  function weiReadAuth(key, fallback) {
+    try {
+      const raw = sessionStorage.getItem(key) ?? localStorage.getItem(key);
+      if (raw === null) return fallback;
+      return key === 'wei_token' ? raw : JSON.parse(raw) || fallback;
+    } catch {
+      return fallback;
+    }
+  }
 
   function weiReadJson(key, fallback) {
     try {
@@ -33,7 +43,7 @@
       .filter(Boolean)
       .map(item => item.startsWith('wei-') ? item : `wei-${item}`)
       .join(' ');
-    return `<svg class="wei-icon ${weiExtra}" aria-hidden="true"><use href="./images/wei-icons.svg#${name}"></use></svg>`;
+    return `<i class="wei-icon wei-iconfont wei-iconfont-${weiEscape(name)} ${weiExtra}" aria-hidden="true"></i>`;
   }
 
   function weiBrand(link = 'index.html') {
@@ -44,6 +54,7 @@
   }
 
   function weiHeader(active) {
+    const bigTextEnabled = localStorage.getItem('wei_bigtext') === '1';
     const nav = [
       ['home', 'index.html', '首页'],
       ['cases', 'cases.html', '随访名单'],
@@ -61,7 +72,7 @@
         </nav>
         <div class="wei-nav-actions">
           <span class="wei-status-chip"><span class="wei-status-dot"></span>规则引擎在线</span>
-          <button class="wei-btn wei-btn-ghost wei-btn-sm" type="button" data-wei-action="bigtext">${weiIcon('type', 'icon-sm')}大字</button>
+          <button class="wei-btn wei-btn-ghost wei-btn-sm" type="button" data-wei-action="bigtext" aria-pressed="${bigTextEnabled}" title="${bigTextEnabled ? '恢复标准字号' : '切换为大字模式'}">${weiIcon('type', 'icon-sm')}大字</button>
           ${accountLink}
         </div>
       </div>
@@ -104,6 +115,8 @@
       if (response.status === 401 && location.pathname.includes('admin-')) {
         localStorage.removeItem('wei_token');
         localStorage.removeItem('wei_user');
+        sessionStorage.removeItem('wei_token');
+        sessionStorage.removeItem('wei_user');
         location.href = 'admin-login.html';
       }
       throw new Error(payload.msg || `请求失败（${response.status}）`);
@@ -129,19 +142,24 @@
     }, 2600);
   }
 
-  function weiRiskBadge(level, text) {
+  function weiRiskBadge(level, text, emphasis = false) {
     const safeLevel = ['block', 'notice', 'ok'].includes(level) ? level : 'ok';
     const iconName = safeLevel === 'block' ? 'warning' : safeLevel === 'notice' ? 'clock' : 'check';
-    return `<span class="wei-risk-badge wei-${safeLevel}">${weiIcon(iconName, 'icon-sm')}${weiEscape(text || safeLevel)}</span>`;
+    const pulse = emphasis && safeLevel === 'block' ? ' wei-pulse' : '';
+    return `<span class="wei-risk-badge wei-${safeLevel}${pulse}">${weiIcon(iconName, 'icon-sm')}${weiEscape(text || safeLevel)}</span>`;
   }
 
-  function weiSetAuth(token, user) {
+  function weiSetAuth(token, user, remember = true) {
     weiState.token = token || '';
     weiState.user = user || null;
-    if (token) localStorage.setItem('wei_token', token);
-    else localStorage.removeItem('wei_token');
-    if (user) localStorage.setItem('wei_user', JSON.stringify(user));
-    else localStorage.removeItem('wei_user');
+    localStorage.removeItem('wei_token');
+    localStorage.removeItem('wei_user');
+    sessionStorage.removeItem('wei_token');
+    sessionStorage.removeItem('wei_user');
+    if (!token) return;
+    const storage = remember ? localStorage : sessionStorage;
+    storage.setItem('wei_token', token);
+    if (user) storage.setItem('wei_user', JSON.stringify(user));
   }
 
   function weiLogout() {
@@ -170,12 +188,29 @@
     target.textContent = message;
   }
 
+  async function weiRefreshCaptcha(form = document.querySelector('[data-captcha-form]')) {
+    if (!form) return;
+    const image = form.querySelector('[data-captcha-image]');
+    const id = form.querySelector('[data-captcha-id]');
+    const code = form.querySelector('[data-captcha-code]');
+    if (!image || !id) return;
+    try {
+      const data = await weiApi('/auth/captcha');
+      image.src = data.image;
+      id.value = data.captchaId;
+      if (code) code.value = '';
+    } catch (error) {
+      weiToast(error.message, 'error');
+    }
+  }
+
   function weiInit() {
     const page = document.body.dataset.page || '';
     const header = document.querySelector('[data-wei-header]');
     const footer = document.querySelector('[data-wei-footer]');
     if (header) header.outerHTML = weiHeader(page);
     if (footer) footer.outerHTML = weiFooter();
+    weiRefreshCaptcha();
 
     const savedBig = localStorage.getItem('wei_bigtext') === '1';
     document.documentElement.classList.toggle('wei-bigtext', savedBig);
@@ -185,14 +220,29 @@
         const next = !document.documentElement.classList.contains('wei-bigtext');
         document.documentElement.classList.toggle('wei-bigtext', next);
         localStorage.setItem('wei_bigtext', next ? '1' : '0');
+        big.setAttribute('aria-pressed', String(next));
+        big.title = next ? '恢复标准字号' : '切换为大字模式';
       }
       const logout = event.target.closest('[data-wei-action="logout"]');
       if (logout) weiLogout();
+      const passwordToggle = event.target.closest('[data-password-toggle]');
+      if (passwordToggle) {
+        const input = passwordToggle.parentElement.querySelector('input');
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        passwordToggle.textContent = visible ? '隐藏' : '显示';
+        passwordToggle.setAttribute('aria-label', visible ? '隐藏密码' : '显示密码');
+        passwordToggle.setAttribute('aria-pressed', String(visible));
+      }
+      const captchaRefresh = event.target.closest('[data-captcha-refresh]');
+      if (captchaRefresh) weiRefreshCaptcha(captchaRefresh.closest('[data-captcha-form]'));
     });
 
     const back = document.createElement('button');
     back.className = 'wei-backtop';
     back.type = 'button';
+    back.title = '返回页面顶部';
+    back.setAttribute('aria-label', '返回页面顶部');
     back.innerHTML = '↑<span>顶部</span>';
     back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     document.body.append(back);
@@ -223,9 +273,11 @@
     query: weiQuery,
     date: weiDate,
     error: weiError,
+    refreshCaptcha: weiRefreshCaptcha,
     getToken: () => weiState.token,
     getUser: () => weiState.user,
-    isAdmin: () => weiState.user?.role === 'admin'
+    isAdmin: () => weiState.user?.role === 'admin',
+    isRemembered: () => Boolean(localStorage.getItem('wei_token'))
   };
 
   if (document.readyState === 'loading') {

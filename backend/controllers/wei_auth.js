@@ -7,6 +7,7 @@ const weiBcrypt = require('bcryptjs');
 const { weiPool } = require('../config/wei_db');
 const { weiSignUser } = require('../middleware/wei_auth');
 const { weiOk, weiFail } = require('../utils');
+const { weiIssueCaptcha, weiVerifyCaptcha } = require('../captcha');
 
 function weiPublicUser(row) {
   return {
@@ -19,7 +20,15 @@ function weiPublicUser(row) {
   };
 }
 
+function weiCaptcha(_req, res) {
+  res.set('Cache-Control', 'no-store');
+  return weiOk(res, weiIssueCaptcha(), '验证码已生成');
+}
+
 async function weiRegister(req, res, role = 'user') {
+  if (!weiVerifyCaptcha(req.body.captchaId, req.body.captchaCode)) {
+    return weiFail(res, '图形验证码错误或已过期');
+  }
   const { username = '', email = '', password = '', fullName = '' } = req.body;
   if (!/^[A-Za-z0-9_]{4,20}$/.test(username)) {
     return weiFail(res, '用户名需为 4–20 位字母、数字或下划线');
@@ -53,6 +62,9 @@ async function weiRegister(req, res, role = 'user') {
 }
 
 async function weiLogin(req, res, requiredRole = '') {
+  if (!weiVerifyCaptcha(req.body.captchaId, req.body.captchaCode)) {
+    return weiFail(res, '图形验证码错误或已过期');
+  }
   const account = String(req.body.account || '').trim();
   const password = String(req.body.password || '');
   if (!account || !password) return weiFail(res, '请输入用户名和密码');
@@ -101,5 +113,5 @@ async function weiUpdateMe(req, res) {
   return weiOk(res, weiPublicUser(rows[0]), '资料已更新');
 }
 
-module.exports = { weiRegister, weiLogin, weiMe, weiUpdateMe };
+module.exports = { weiCaptcha, weiRegister, weiLogin, weiMe, weiUpdateMe };
 

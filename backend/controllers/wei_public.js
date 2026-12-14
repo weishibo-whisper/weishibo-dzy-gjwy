@@ -238,8 +238,10 @@ async function weiPublicStats(_req, res) {
 }
 
 function weiParseJson(text, fallback) {
+  if (text === null || text === undefined) return fallback;
+  if (typeof text === 'object') return text;
   try {
-    return JSON.parse(text);
+    return JSON.parse(String(text));
   } catch {
     return fallback;
   }
