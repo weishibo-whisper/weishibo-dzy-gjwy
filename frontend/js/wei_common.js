@@ -72,7 +72,7 @@
         </nav>
         <div class="wei-nav-actions">
           <span class="wei-status-chip"><span class="wei-status-dot"></span>规则引擎在线</span>
-          <button class="wei-btn wei-btn-ghost wei-btn-sm" type="button" data-wei-action="bigtext" aria-pressed="${bigTextEnabled}" title="${bigTextEnabled ? '恢复标准字号' : '切换为大字模式'}">${weiIcon('type', 'icon-sm')}大字</button>
+          <button class="wei-btn wei-btn-ghost wei-btn-sm" type="button" data-wei-action="bigtext" aria-pressed="${bigTextEnabled}" title="${bigTextEnabled ? '恢复标准字号' : '切换为大字模式'}">${weiIcon('type', 'icon-sm')}<span data-bigtext-label>${bigTextEnabled ? '标准字号' : '大字'}</span></button>
           ${accountLink}
         </div>
       </div>
@@ -204,6 +204,16 @@
     }
   }
 
+  function weiApplyBigText(enabled) {
+    document.documentElement.classList.toggle('wei-bigtext', enabled);
+    document.querySelectorAll('[data-wei-action="bigtext"]').forEach(control => {
+      control.setAttribute('aria-pressed', String(enabled));
+      control.title = enabled ? '恢复标准字号' : '切换为大字模式';
+      const label = control.querySelector('[data-bigtext-label]');
+      if (label) label.textContent = enabled ? '标准字号' : '大字';
+    });
+  }
+
   function weiInit() {
     const page = document.body.dataset.page || '';
     const header = document.querySelector('[data-wei-header]');
@@ -213,15 +223,14 @@
     weiRefreshCaptcha();
 
     const savedBig = localStorage.getItem('wei_bigtext') === '1';
-    document.documentElement.classList.toggle('wei-bigtext', savedBig);
+    weiApplyBigText(savedBig);
     document.addEventListener('click', event => {
       const big = event.target.closest('[data-wei-action="bigtext"]');
       if (big) {
         const next = !document.documentElement.classList.contains('wei-bigtext');
-        document.documentElement.classList.toggle('wei-bigtext', next);
+        weiApplyBigText(next);
         localStorage.setItem('wei_bigtext', next ? '1' : '0');
-        big.setAttribute('aria-pressed', String(next));
-        big.title = next ? '恢复标准字号' : '切换为大字模式';
+        weiToast(next ? '已开启大字模式' : '已恢复标准字号');
       }
       const logout = event.target.closest('[data-wei-action="logout"]');
       if (logout) weiLogout();

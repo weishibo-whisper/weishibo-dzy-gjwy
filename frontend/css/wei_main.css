@@ -1634,6 +1634,7 @@ select {
   border-radius: 99px;
   background: var(--green);
   cursor: pointer;
+  transition: background 160ms var(--ease);
 }
 
 .wei-switch::after {
@@ -1645,6 +1646,15 @@ select {
   border-radius: 50%;
   background: white;
   content: "";
+  transition: transform 160ms var(--ease);
+}
+
+.wei-switch[aria-pressed="false"] {
+  background: var(--line-strong);
+}
+
+.wei-switch[aria-pressed="false"]::after {
+  transform: translateX(-17px);
 }
 
 .wei-admin-body {
