@@ -182,7 +182,7 @@ image_sets = {
         (PREPARED / "08-audit-detail.png", "运行轨迹回放"),
     ],
     "项目目录结构截图": [
-        (IMAGES / "directory.png", "项目目录结构"),
+        (IMAGES / "project-structure-vscode.png", "VS Code 项目目录结构"),
     ],
     "提示词记录文件截图": [
         (IMAGES / "template-prompt-1.png", "提示词记录第 1 页"),
@@ -236,7 +236,7 @@ image_sets = {
         (PREPARED / "15-admin-evidence.png", "循证证据管理"),
     ],
     "Git 提交记录截图": [
-        (IMAGES / "git-log.png", "Git 提交记录"),
+        (IMAGES / "github-repository-user.png", "GitHub 公共仓库与提交记录"),
     ],
     "AI 工具使用截图": [
         (IMAGES / "template-ai-summary.png", "AI 工具使用与验证摘要"),
