@@ -22,11 +22,19 @@ try {
     { waitUntil: 'networkidle', timeout: 60000 }
   );
   await page.screenshot({
-    path: path.join(root, 'report', 'images', 'github-commits-website.png'),
+    path: path.join(root, 'report', 'images', 'github-commits-final.png'),
+    fullPage: false
+  });
+  await page.goto('https://github.com/weishibo-whisper/weishibo-dzy-gjwy', {
+    waitUntil: 'networkidle',
+    timeout: 60000
+  });
+  await page.screenshot({
+    path: path.join(root, 'report', 'images', 'github-repository-final.png'),
     fullPage: false
   });
 } finally {
   await browser.close();
 }
 
-console.log(path.join(root, 'report', 'images', 'github-commits-website.png'));
+console.log(path.join(root, 'report', 'images', 'github-repository-final.png'));

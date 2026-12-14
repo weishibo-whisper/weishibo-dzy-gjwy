@@ -236,7 +236,7 @@ image_sets = {
         (PREPARED / "15-admin-evidence.png", "循证证据管理"),
     ],
     "Git 提交记录截图": [
-        (IMAGES / "github-repository-user.png", "GitHub 公共仓库与提交记录"),
+        (IMAGES / "github-repository-final.png", "GitHub 公共仓库与提交记录"),
     ],
     "AI 工具使用截图": [
         (IMAGES / "template-ai-summary.png", "AI 工具使用与验证摘要"),
@@ -256,7 +256,7 @@ for _ in range(len(image_sets["提示词记录文件截图"]) - 1):
     prompt_last = Paragraph(prompt_last, paragraphs["提示词记录文件截图"]._parent)
 insert_body_paragraph_after(
     prompt_last,
-    "提示词记录共 38 条，记录时间、提示词全文、模型、产出与验证结果，"
+    "提示词记录共 39 条，记录时间、提示词全文、模型、产出与验证结果，"
     "覆盖需求、数据库、接口、页面、测试、文档和发布过程。",
 )
 
